@@ -186,6 +186,7 @@ $has_hero_slider = !empty($hero_images);
         array('industrial', 'Производственные предприятия', 'Заводы, цеха и промышленные комплексы.'),
         array('administrative', 'Административные здания', 'Общественные здания, учреждения и административные комплексы.'),
         array('residential', 'Жилые здания', 'Многоквартирные дома, апартаменты и частные резиденции.'),
+        array('cleanrooms', 'Чистые помещения', 'Пространства с контролируемой чистотой воздуха для защиты продукции.'),
         array('offices', 'Офисы и бизнес-центры', 'Рабочие пространства, деловые центры и офисные комплексы.'),
         array('data-center', 'Центры обработки данных', 'Серверные помещения и площадки с непрерывной работой оборудования.'),
         array('warehouses', 'Складские и логистические комплексы', 'Склады, распределительные центры и логистические терминалы.'),
@@ -297,8 +298,8 @@ $has_hero_slider = !empty($hero_images);
       <h4 class="pnr-stats-title">Наш опыт в цифрах</h4>
       <div class="stats">
         <div class="stat-item">
-          <span class="stat-value">10</span>
-          <span class="stat-label">лет на рынке</span>
+          <span class="stat-value stat-value--year">с 2015 г.</span>
+          <span class="stat-label">на рынке</span>
         </div>
         <div class="stat-item">
           <span class="stat-value">200</span>
@@ -345,7 +346,7 @@ $has_hero_slider = !empty($hero_images);
 <section class="revenue-section" id="revenue">
   <div class="revenue-container">
     <div class="revenue-header">
-      <h2 class="revenue-title">Динамика выручки за 10 лет</h2>
+      <h2 class="revenue-title"><?php echo esc_html($revenue['title']); ?></h2>
       <span class="revenue-unit">млрд ₽</span>
     </div>
 
@@ -808,6 +809,7 @@ if ($map_projects->have_posts()) {
                 <button class="btn btn-outline team-more" type="button" data-team-more>Подробнее</button>
               </div>
               <div class="team-slide__photo" data-team-photo aria-hidden="true"></div>
+              <?php get_template_part('template-parts/team-education', null, $member); ?>
               <div class="team-slide__long" hidden>
                 <?php echo wp_kses_post(wpautop($long)); ?>
               </div>
@@ -837,25 +839,7 @@ if ($map_projects->have_posts()) {
 </section>
 
 
-<div class="team-modal" id="teamModal" aria-hidden="true" role="dialog">
-  <div class="team-modal__backdrop" data-team-close></div>
-  <div class="team-modal__dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-    <button class="team-modal__close" type="button" aria-label="Закрыть" data-team-close>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <div class="team-modal__image">
-      <img src="" alt="" data-team-modal-image>
-    </div>
-    <div class="team-modal__body">
-      <h3 class="team-modal__name" id="teamModalTitle" data-team-modal-name></h3>
-      <p class="team-modal__role" data-team-modal-role></p>
-      <p class="team-modal__since" data-team-modal-since></p>
-      <div class="team-modal__text" data-team-modal-text></div>
-    </div>
-  </div>
-</div>
+<?php get_template_part('template-parts/team-modal'); ?>
 
 <!-- Why Us Section -->
 <section class="why-us" id="why">

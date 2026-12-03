@@ -150,8 +150,8 @@ check(str_contains($base_css, '@media (max-width: 900px)') && str_contains($base
 check(!preg_match('/^\s*bottom:\s*18px;/m', $base_css), 'Hero navigation rail is no longer absolutely pinned to bottom on mobile');
 
 $about_php = file_get_contents(__DIR__ . '/../wp-theme/page-about.php');
-check(str_contains($about_php, '<span class="about-econ-card__num">1 год</span>'), 'About page displays payback period 1 year');
-check(str_contains($about_php, 'Срок окупаемости ПНР — 1 год. Дальше — чистая экономия каждый год всего срока службы здания.'), 'About page description updated with 1 year payback');
+check(str_contains($about_php, '<h3 class="about-econ__title">Экономия после ПНР</h3>'), 'About page displays the updated savings heading');
+check(substr_count($about_php, '<article class="about-econ-card">') === 7, 'About page displays all seven savings and handover benefits');
 check(!str_contains($about_php, '1 500 руб/м²'), 'Cost per square meter removed from about page economics');
 
 check(str_contains($front_css, '#objects-yandex-map [class*="-ad-"]') && str_contains($front_css, 'display: none !important;'), 'CSS suppresses Yandex Maps ad banners');

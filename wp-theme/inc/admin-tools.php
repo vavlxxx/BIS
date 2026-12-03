@@ -128,6 +128,26 @@ function bis_hero_slider_page() {
     <?php
 }
 
+function bis_team_education_inputs($member = array(), $index = null) {
+    ?>
+    <fieldset class="team-member-education team-field--full">
+        <legend>Образование</legend>
+        <?php foreach (bis_get_team_education_fields() as $field => $label) : ?>
+            <label class="team-field">
+                <span><?php echo esc_html($label); ?></span>
+                <input type="text" value="<?php echo esc_attr($member[$field] ?? ''); ?>" data-field="<?php echo esc_attr($field); ?>"
+                    <?php if ($index !== null) : ?>
+                        name="team_members[<?php echo esc_attr($index); ?>][<?php echo esc_attr($field); ?>]"
+                    <?php endif; ?>
+                    <?php if ($field === 'education_year') : ?>
+                        inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                    <?php endif; ?>>
+            </label>
+        <?php endforeach; ?>
+    </fieldset>
+    <?php
+}
+
 function bis_team_page() {
     if (!current_user_can('manage_options')) {
         return;
@@ -135,9 +155,12 @@ function bis_team_page() {
 
     if (isset($_POST['bis_team_save']) && check_admin_referer('bis_team_nonce')) {
         $members = array();
-        $raw_members = isset($_POST['team_members']) && is_array($_POST['team_members']) ? $_POST['team_members'] : array();
+        $raw_members = isset($_POST['team_members']) && is_array($_POST['team_members']) ? wp_unslash($_POST['team_members']) : array();
 
         foreach ($raw_members as $member) {
+            if (!is_array($member)) {
+                continue;
+            }
             $name = isset($member['name']) ? sanitize_text_field($member['name']) : '';
             $role = isset($member['role']) ? sanitize_text_field($member['role']) : '';
             $since = isset($member['since']) ? sanitize_text_field($member['since']) : '';
@@ -149,11 +172,7 @@ function bis_team_page() {
             $contact_phone = isset($member['contact_phone']) ? sanitize_text_field($member['contact_phone']) : '';
             $contact_email = isset($member['contact_email']) ? sanitize_email($member['contact_email']) : '';
 
-            if ($name === '' && $role === '' && $since === '' && $short === '' && $long === '' && $photo === '' && $modal_photo === '' && $qr_code === '' && $contact_phone === '' && $contact_email === '') {
-                continue;
-            }
-
-            $members[] = array(
+            $saved_member = array(
                 'name' => $name,
                 'role' => $role,
                 'since' => $since,
@@ -165,16 +184,22 @@ function bis_team_page() {
                 'contact_phone' => $contact_phone,
                 'contact_email' => $contact_email,
             );
+            foreach (array_keys(bis_get_team_education_fields()) as $field) {
+                $saved_member[$field] = sanitize_text_field($member[$field] ?? '');
+            }
+            if (!preg_match('/^[0-9]{4}$/D', $saved_member['education_year'])) {
+                $saved_member['education_year'] = '';
+            }
+            if (array_filter($saved_member, 'strlen')) {
+                $members[] = $saved_member;
+            }
         }
 
         update_option('bis_team_members', $members);
         echo '<div class="updated"><p>Команда сохранена.</p></div>';
     }
 
-    $members = get_option('bis_team_members', array());
-    if (!is_array($members)) {
-        $members = array();
-    }
+    $members = bis_get_team_members();
     ?>
     <div class="wrap bis-team-admin">
         <h1>Команда</h1>
@@ -278,6 +303,7 @@ function bis_team_page() {
                                     <label>Подробное описание для модального окна</label>
                                     <textarea rows="6" data-field="long" name="team_members[<?php echo esc_attr($index); ?>][long]" placeholder="Подробный текст"><?php echo esc_textarea($long); ?></textarea>
                                 </div>
+                                <?php bis_team_education_inputs($member, $index); ?>
                             </div>
                         </div>
 
@@ -378,6 +404,7 @@ function bis_team_page() {
                             <label>Подробное описание для модального окна</label>
                             <textarea rows="6" data-field="long" placeholder="Подробный текст"></textarea>
                         </div>
+                        <?php bis_team_education_inputs(); ?>
                     </div>
                 </div>
 
@@ -528,7 +555,7 @@ add_action('wp_footer', 'bis_render_floating_social_buttons');
  */
 function bis_get_revenue_settings() {
     $defaults = array(
-        'title'          => 'Динамика выручки за 10 лет',
+        'title'          => 'Динамика выручки',
         'currency_label' => 'млрд ₽',
         'cta_label'      => 'Узнать больше',
         'cta_link'       => '#contact',
@@ -551,6 +578,9 @@ function bis_get_revenue_settings() {
         return $defaults;
     }
 
+    if (($settings['title'] ?? '') === 'Динамика выручки за 10 лет') {
+        unset($settings['title']);
+    }
     return wp_parse_args($settings, $defaults);
 }
 

@@ -35,6 +35,11 @@ function bis_render_form_consent() {
 function bis_client_general_settings() {
     register_setting('general', 'bis_home_keywords', array('sanitize_callback'=>'sanitize_textarea_field'));
     register_setting('general', 'bis_captcha_enabled', array('sanitize_callback'=>function($v) { return $v === '1' ? '1' : '0'; }));
+    register_setting('general', 'bis_company_presentation_url', array('sanitize_callback' => 'esc_url_raw'));
+    add_settings_field('bis_company_presentation_url', 'Презентация компании', function() {
+        echo '<input type="url" id="bis_company_presentation_url" name="bis_company_presentation_url" class="regular-text" value="' . esc_attr(get_option('bis_company_presentation_url', '')) . '">';
+        echo '<p class="description">Ссылка на файл для кнопки в подвале. Пока поле пустое, кнопка ведёт на видео о компании из медиатеки.</p>';
+    }, 'general', 'default', array('label_for' => 'bis_company_presentation_url'));
     add_settings_field('bis_home_keywords', 'Ключевые слова главной БИС', function() {
         echo '<textarea class="large-text" rows="3" name="bis_home_keywords">'.esc_textarea(get_option('bis_home_keywords','')).'</textarea><p class="description">Только для meta keywords главной страницы. Разделяйте запятыми.</p>';
     }, 'general');

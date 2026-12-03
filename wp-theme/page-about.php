@@ -49,7 +49,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
             <div class="about-intro__content">
                 <span class="section-badge">О компании</span>
                 <h2 class="section-title">Мы берём ответственность за весь жизненный цикл инженерных систем</h2>
-                <p>Команда «БИС — Баланс Инженерных Систем» сопровождает проекты от обследования и проектирования до пусконаладки и сервисного сопровождения. Мы умеем быстро включаться в задачи заказчика, объяснять сложное простым языком и отвечать за результат.</p>
+                <p>Команда «БИС — Баланс Инженерных Систем» сопровождает проекты от обследования до пусконаладки и сервисного обслуживания. Мы умеем быстро включаться в задачи заказчика, объяснять сложное простым языком и отвечать за результат.</p>
                 <p>Наша практика — это строгое соблюдение стандартов, прозрачные процессы и постоянная коммуникация с клиентом на каждом этапе.</p>
             </div>
             <div class="about-intro__cards">
@@ -59,7 +59,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                 </div>
                 <div class="about-intro__card">
                     <h3>Точно</h3>
-                    <p>Проверяем системы измерениями и протоколами, а не предположениями.</p>
+                    <p>Измеряем фактические параметры систем, сверяем их с проектом и фиксируем результаты в протоколах.</p>
                 </div>
                 <div class="about-intro__card">
                     <h3>Быстро</h3>
@@ -80,7 +80,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                     <span class="section-badge">Наша миссия</span>
                     <h2 class="section-title">Инженерный баланс для надежной и безопасной работы объектов</h2>
                     <p class="about-mission__lead">
-                        Создавать инженерные системы, которые работают стабильно, безопасно и энергоэффективно, а заказчик чувствует уверенность в каждом этапе — от первого пуска до многолетней эксплуатации.
+                        Обеспечивать стабильную работу и долговечность инженерных систем, соблюдая высокие стандарты безопасности и энергоэффективности. Мы поддерживаем уверенность клиентов на всех этапах — от запуска до многолетней эксплуатации.
                     </p>
                 </div>
                 <div class="about-mission__card-wrap">
@@ -100,11 +100,6 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                         <blockquote class="about-mission__quote">
                             «Мы объединяем <span class="about-mission__highlight">технологическую экспертизу</span> и&nbsp;<span class="about-mission__highlight">заботу о&nbsp;комфорте людей</span> внутри объектов&nbsp;— от&nbsp;офисов и&nbsp;производств до&nbsp;жилых комплексов.»
                         </blockquote>
-                        <div class="about-mission__tags">
-                            <span class="about-mission__tag">Офисы и БЦ класса А</span>
-                            <span class="about-mission__tag">Производства и логистика</span>
-                            <span class="about-mission__tag">Жилые кварталы</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -117,7 +112,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                 <span class="section-badge">«БИС — Баланс Инженерных Систем» в цифрах</span>
                 <h2 class="section-title">Опыт, подтверждённый результатами</h2>
                 <p class="about-stats__hero-text">
-                    За 10 лет нашей работы мы сдали <strong>более 200 объектов</strong> общей площадью свыше <strong>3 миллионов квадратных метров</strong>: бизнес-центры класса А, торгово-развлекательные комплексы, жилые кварталы, медучреждения, производства, гостиницы, аэропорты. Каждый объект прошёл приёмку в ЗОС и ввод в эксплуатацию в срок и без нареканий надзорных органов.
+                    За время нашей работы мы сдали <strong>более 200 объектов</strong> общей площадью свыше <strong>3 миллионов квадратных метров</strong>: бизнес-центры класса А, торгово-развлекательные комплексы, жилые кварталы, медучреждения, производства, гостиницы, аэропорты. Помогаем подготовить инженерные системы и документацию к проверкам и вводу объектов в эксплуатацию.
                 </p>
                 <div class="about-stats__sectors">
                     <span class="about-stats__sector-tag">Бизнес-центры класса А</span>
@@ -132,9 +127,9 @@ $banner_image = bis_get_page_banner_image_url($page_id);
 
             <div class="about-stats__summary-grid">
                 <div class="about-summary-card">
-                    <span class="about-summary-card__value">10</span>
-                    <span class="about-summary-card__unit">лет на рынке</span>
-                    <span class="about-summary-card__label">безупречной инженерной практики</span>
+                    <span class="about-summary-card__value">с 2015 г.</span>
+                    <span class="about-summary-card__unit">на рынке</span>
+                    <span class="about-summary-card__label">Безупречная инженерная практика</span>
                 </div>
                 <div class="about-summary-card">
                     <span class="about-summary-card__value">&gt;200</span>
@@ -147,120 +142,70 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                     <span class="about-summary-card__label">масштаб реализованных проектов</span>
                 </div>
                 <div class="about-summary-card">
-                    <span class="about-summary-card__value">100%</span>
-                    <span class="about-summary-card__unit">в срок</span>
-                    <span class="about-summary-card__label">приёмка в ЗОС без нареканий</span>
+                    <span class="about-summary-card__value">ЗОС</span>
+                    <span class="about-summary-card__unit">сопровождение</span>
+                    <span class="about-summary-card__label">подготовка к получению заключения о соответствии</span>
                 </div>
             </div>
 
             <div class="about-econ">
                 <div class="about-econ__header">
-                    <span class="about-econ__pretitle">Финансовая эффективность</span>
-                    <h3 class="about-econ__title">Что мы сделали для заказчиков — в деньгах на 1 м²</h3>
+                    <h3 class="about-econ__title">Экономия после ПНР</h3>
                 </div>
 
                 <div class="about-econ__grid">
                     <article class="about-econ-card">
                         <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">−420 ₽/м²</span>
-                                <span class="about-econ-card__period">в год</span>
-                            </div>
+                            <span class="about-econ-card__num">−420 ₽/м² в год</span>
                         </div>
-                        <h4 class="about-econ-card__title">Снизили затраты на энергопотребление</h4>
-                        <p class="about-econ-card__desc">
-                            Снизили затраты энергопотребление на 420 рублей за м² площади объекта в год. Что составило 21 млн рублей на объекте площадью 50 тыс. м². Расходы на ПНР окупились в первый год эксплуатации.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">21 млн ₽ экономии на 50 тыс. м²</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Затраты на энергопотребление</h4>
                     </article>
 
                     <article class="about-econ-card">
                         <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">100%</span>
-                                <span class="about-econ-card__period">в срок</span>
-                            </div>
+                            <span class="about-econ-card__num">−30% в год</span>
                         </div>
-                        <h4 class="about-econ-card__title">Сдали все объекты в срок</h4>
-                        <p class="about-econ-card__desc">
-                            Каждый месяц просрочки стоил бы 8 500 рублей за м², включая пени, упущенную аренду, проценты по кредиту. Что составило бы 427 млн на объекте 50 тыс. м² ежемесячно. Мы исключили эти потери на каждом объекте.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">Исключили потери 427 млн ₽/мес</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Расходы на эксплуатацию</h4>
                     </article>
 
                     <article class="about-econ-card">
                         <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">100%</span>
-                                <span class="about-econ-card__period">возврат удержания</span>
-                            </div>
+                            <span class="about-econ-card__num">−20%</span>
                         </div>
-                        <h4 class="about-econ-card__title">Наши Заказчики вернули полностью Гарантийное удержание</h4>
-                        <p class="about-econ-card__desc">
-                            На всех объектах — минимальное количество обращений и нареканий в гарантийный период. Заказчики получили обратно 5–10% от стоимости контракта. Для 50 тыс. м² при стоимости контракта 2,5 млрд, вернули 250 млн рублей.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">Вернули 250 млн ₽ при контракте 2,5 млрд</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Сроки сдачи объекта</h4>
+                        <p class="about-econ-card__desc">Выявляем дефекты монтажа заранее, чтобы было время устранить их до сдачи объекта.</p>
                     </article>
 
                     <article class="about-econ-card">
                         <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">в 1,5–2 раза</span>
-                                <span class="about-econ-card__period">дольше ресурс</span>
-                            </div>
+                            <span class="about-econ-card__num">в 1,5–2 раза</span>
                         </div>
-                        <h4 class="about-econ-card__title">Продлили срок службы оборудования</h4>
-                        <p class="about-econ-card__desc">
-                            Продлили срок службы оборудования в 1,5–2 раза. На объектах, сданных 5–7 лет назад, оборудование работает без замены до сих пор.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">5–7 лет работы без замены</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Увеличение срока службы оборудования</h4>
                     </article>
 
                     <article class="about-econ-card">
                         <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">−1 280 ₽/м²</span>
-                                <span class="about-econ-card__period">ежегодно</span>
-                            </div>
+                            <span class="about-econ-card__num">5–10% от стоимости контракта</span>
                         </div>
-                        <h4 class="about-econ-card__title">Снизили годовые эксплуатационные затраты</h4>
-                        <p class="about-econ-card__desc">
-                            Снизили годовые эксплуатационные затраты на 1 280 рублей на каждый квадратный метр площади здания. На объекте 50 000 м² экономия составляет 64 миллиона рублей ежегодно.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">64 млн ₽ экономии ежегодно на 50 тыс. м²</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Гарантийное удержание</h4>
+                        <p class="about-econ-card__desc">Выявляем и устраняем дефекты до сдачи объекта, чтобы заказчик мог вернуть гарантийное удержание в полном объёме.</p>
                     </article>
 
                     <article class="about-econ-card">
-                        <div class="about-econ-card__top">
-                            <div class="about-econ-card__metric">
-                                <span class="about-econ-card__num">1 год</span>
-                                <span class="about-econ-card__period">окупаемость</span>
-                            </div>
-                        </div>
-                        <h4 class="about-econ-card__title">Быстрый срок окупаемости ПНР</h4>
-                        <p class="about-econ-card__desc">
-                            Срок окупаемости ПНР — 1 год. Дальше — чистая экономия каждый год всего срока службы здания.
-                        </p>
-                        <div class="about-econ-card__footer">
-                            <span class="about-econ-card__highlight">Дальше — чистая экономия каждый год</span>
-                        </div>
+                        <h4 class="about-econ-card__title">Своевременное получение ЗОС</h4>
+                        <p class="about-econ-card__desc">Готовим инженерные системы к проверке и помогаем снизить риск замечаний, пеней и просрочек.</p>
+                    </article>
+
+                    <article class="about-econ-card">
+                        <h4 class="about-econ-card__title">Исполнительная документация</h4>
+                        <p class="about-econ-card__desc">Готовим комплект документов для сдачи объекта и последующих проверок.</p>
                     </article>
                 </div>
 
                 <div class="about-stats-cta">
                     <div class="about-stats-cta__content">
                         <span class="about-stats-cta__badge">Подтвержденная практика</span>
-                        <h3 class="about-stats-cta__title">Мы не обещаем. Мы сделали это 200 раз.</h3>
+                        <h3 class="about-stats-cta__title">Мы не обещаем. Мы сделали это более 200 раз.</h3>
                         <p class="about-stats-cta__desc">90% Заказчиков обратились к нам повторно. Давайте обсудим Ваш объект.</p>
                     </div>
                     <div class="about-stats-cta__action">
@@ -362,6 +307,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                                     <button class="btn btn-outline team-more" type="button" data-team-more>Подробнее</button>
                                 </div>
                                 <div class="team-slide__photo" data-team-photo aria-hidden="true"></div>
+                                <?php get_template_part('template-parts/team-education', null, $member); ?>
                                 <div class="team-slide__long" hidden>
                                     <?php echo wp_kses_post(wpautop($long)); ?>
                                 </div>
@@ -390,25 +336,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
         <?php endif; ?>
     </section>
 
-    <div class="team-modal" id="teamModal" aria-hidden="true" role="dialog">
-        <div class="team-modal__backdrop" data-team-close></div>
-        <div class="team-modal__dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-            <button class="team-modal__close" type="button" aria-label="Закрыть" data-team-close>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <div class="team-modal__image">
-                <img src="" alt="" loading="lazy" data-team-modal-image>
-            </div>
-            <div class="team-modal__body">
-                <h3 class="team-modal__name" id="teamModalTitle" data-team-modal-name></h3>
-                <p class="team-modal__role" data-team-modal-role></p>
-                <p class="team-modal__since" data-team-modal-since></p>
-                <div class="team-modal__text" data-team-modal-text></div>
-            </div>
-        </div>
-    </div>
+    <?php get_template_part('template-parts/team-modal'); ?>
 
     <?php
     $gratitude_letters = new WP_Query(array(

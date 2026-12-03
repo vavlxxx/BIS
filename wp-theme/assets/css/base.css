@@ -1525,6 +1525,10 @@ select {
   content: '+';
 }
 
+.stat-value--year::after {
+  content: none;
+}
+
 .stat-label {
   font-size: var(--font-size-body);
   color: rgba(255, 255, 255, 0.7);
@@ -2542,6 +2546,23 @@ select {
 .footer-trusted-company:hover {
   opacity: 0.88;
   transform: translateY(-1px);
+}
+
+.footer-presentation {
+  margin-top: 16px;
+}
+
+.footer-presentation .btn {
+  display: inline-flex;
+  color: var(--primary);
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.footer-presentation .btn:hover,
+.footer-presentation .btn:focus-visible {
+  color: var(--dark);
+  background: var(--primary);
 }
 
 .document-links {

@@ -113,6 +113,18 @@
   grid-column: 1 / -1;
 }
 
+.team-member-education {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border, #dcdcde);
+}
+
+.team-member-education legend {
+  font-weight: 600;
+}
+
 .team-field input[type="text"],
 .team-field input[type="email"],
 .team-field textarea {

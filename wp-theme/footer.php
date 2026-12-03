@@ -6,6 +6,12 @@
   <!-- Footer -->
   <footer class="footer">
     <?php
+    $presentation_url = get_option('bis_company_presentation_url', '');
+    if ($presentation_url === '') {
+      $video_card = bis_get_video_card_data();
+      $presentation_url = !empty($video_card['video_id']) ? wp_get_attachment_url((int) $video_card['video_id']) : '';
+    }
+
     $documents = array(
       array(
         'label' => 'Лицензия МЧС (Выписка из реестра МЧС России)',
@@ -77,6 +83,11 @@
         <a class="footer-trusted-company" href="https://focus.kontur.ru/entity?query=1157746324625" target="_blank" rel="nofollow" aria-label="ООО «БИС — Баланс Инженерных Систем» в Контур.Фокус">
           <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/trusted-company.png" alt="Надёжная компания">
         </a>
+        <?php if ($presentation_url) : ?>
+          <div class="footer-presentation">
+            <a class="btn btn-outline" href="<?php echo esc_url($presentation_url); ?>" target="_blank" rel="noopener">Презентация компании</a>
+          </div>
+        <?php endif; ?>
       </div>
       <div class="footer-section">
         <h3>Навигация</h3>
@@ -133,7 +144,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; <?php echo date('Y'); ?> Баланс Инженерных Систем. Все права защищены. | <a href="<?php echo esc_url(bis_privacy_url()); ?>" class="privacy-link">Политика конфиденциальности</a></p>
+      <p>&copy; <?php echo date('Y'); ?> Баланс Инженерных Систем. Все права защищены. | <a href="<?php echo esc_url(bis_privacy_url()); ?>" class="privacy-link">Политика конфиденциальности</a> | <a href="<?php echo esc_url(home_url('/llms.txt')); ?>">Для LLM</a></p>
     </div>
   </footer>
 

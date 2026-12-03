@@ -501,6 +501,26 @@ function bis_protect_calculators_page() {
 }
 add_action('template_redirect', 'bis_protect_calculators_page');
 
+function bis_serve_llms_txt() {
+    $request_path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if ($request_path !== wp_parse_url(home_url('/llms.txt'), PHP_URL_PATH)) {
+        return;
+    }
+
+    $file = get_template_directory() . '/llms.txt';
+    if (!is_readable($file)) {
+        return;
+    }
+
+    status_header(200);
+    header('Content-Type: text/plain; charset=utf-8');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'HEAD') {
+        readfile($file);
+    }
+    exit;
+}
+add_action('template_redirect', 'bis_serve_llms_txt', 0);
+
 function bis_calculators_template_include($template) {
     if (bis_is_turnkey_page()) {
         return $template;

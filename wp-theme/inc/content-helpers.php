@@ -339,15 +339,42 @@ function bis_get_team_members() {
         return array();
     }
 
+    $education_defaults = array(
+        'Ольга Москалева' => array(
+            'education_institution' => 'Московский государственный строительный университет',
+            'education_year' => '2010',
+            'education_qualification' => 'Инженер по специальности «Водоснабжение и водоотведение»',
+        ),
+        'Андрей Журавлев' => array(
+            'education_institution' => 'Национальный исследовательский Московский государственный строительный университет',
+            'education_year' => '2020',
+            'education_qualification' => 'Магистр по направлению «Строительство»',
+        ),
+        'Дмитрий Картузов' => array(
+            'education_institution' => 'Российский государственный университет туризма и сервиса',
+            'education_year' => '2017',
+            'education_qualification' => 'Магистр по направлению «Технологические машины и оборудование»',
+        ),
+    );
+
     $filtered = array();
     foreach ($members as $member) {
         if (!is_array($member)) {
             continue;
         }
-        $filtered[] = $member;
+        $name = str_replace('ё', 'е', trim($member['name'] ?? ''));
+        $filtered[] = $member + ($education_defaults[$name] ?? array());
     }
 
     return $filtered;
+}
+
+function bis_get_team_education_fields() {
+    return array(
+        'education_institution' => 'Образовательное учреждение',
+        'education_year' => 'Год окончания',
+        'education_qualification' => 'Квалификация',
+    );
 }
 
 function bis_get_team_member_photo_url($member, $size = 'bis-team') {

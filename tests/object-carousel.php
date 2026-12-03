@@ -25,7 +25,9 @@ libxml_use_internal_errors(true);
 $dom->loadHTML('<?xml encoding="UTF-8">' . $html);
 $xpath = new DOMXPath($dom);
 $cards = $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " object-card ")]');
-check($cards->length === 12, 'All 12 object types must render.');
+check($cards->length === 13, 'All 13 object types must render.');
+check($xpath->query('.//h3', $cards->item(2))->item(0)->textContent === 'Жилые здания', 'Residential buildings must stay third.');
+check($xpath->query('.//h3', $cards->item(3))->item(0)->textContent === 'Чистые помещения', 'Cleanrooms must follow residential buildings.');
 check($xpath->query('//h2[@id="objects-title"]')->item(0)->textContent === 'Объекты, на которых мы работаем', 'Keep the original heading.');
 check($xpath->query('//*[@id="objects-track"]')->length === 1, 'The carousel track needs a unique ID.');
 
@@ -33,7 +35,7 @@ $hashes = array();
 foreach ($cards as $card) {
     check($card->tagName === 'div' && $card->getAttribute('role') === 'group', 'Slides must use a container that permits the group role.');
     check($card->getAttribute('aria-roledescription') === 'слайд', 'Keep the accessible slide description.');
-    check($card->getAttribute('aria-label') === (count($hashes) + 1) . ' из 12', 'Each slide needs its position in the carousel.');
+    check($card->getAttribute('aria-label') === (count($hashes) + 1) . ' из ' . $cards->length, 'Each slide needs its position in the carousel.');
     check($xpath->query('.//h3', $card)->length === 1, 'Each card has a title.');
     $image = $xpath->query('.//img', $card)->item(0);
     check($image !== null, 'Each card has a photograph.');
@@ -49,5 +51,5 @@ foreach ($cards as $card) {
     check(strpos($image->getAttribute('srcset'), basename($small)) !== false, 'Responsive image must reference its small variant.');
     $hashes[] = hash_file('sha256', $file);
 }
-check(count(array_unique($hashes)) === 12, 'Every type should have its own image.');
+check(count(array_unique($hashes)) === $cards->length, 'Every type should have its own image.');
 echo "Object carousel content and asset checks passed.\n";

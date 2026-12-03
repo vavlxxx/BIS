@@ -535,6 +535,37 @@
   margin-bottom: 0;
 }
 
+.team-modal__education {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.team-modal__education h4 {
+  margin: 0 0 12px;
+  color: var(--dark);
+}
+
+.team-modal__education dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.team-modal__education dt {
+  color: var(--text-light);
+  font-size: var(--font-size-small);
+}
+
+.team-modal__education dd {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.team-modal__education dd:last-child {
+  margin-bottom: 0;
+}
+
 /* Project single */
 .project-single {
   background: var(--bg);

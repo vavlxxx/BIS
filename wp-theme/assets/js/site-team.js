@@ -265,6 +265,7 @@ function initTeamModal() {
   const roleEl = modal.querySelector('[data-team-modal-role]');
   const sinceEl = modal.querySelector('[data-team-modal-since]');
   const textEl = modal.querySelector('[data-team-modal-text]');
+  const educationEl = modal.querySelector('[data-team-modal-education]');
   const imageEl = modal.querySelector('[data-team-modal-image]');
 
   const openModal = (slide) => {
@@ -288,6 +289,11 @@ function initTeamModal() {
       }
     }
     if (textEl) textEl.innerHTML = detailHtml;
+    if (educationEl) {
+      const education = slide.querySelector('[data-team-education]');
+      educationEl.replaceChildren();
+      if (education) educationEl.append(education.content.cloneNode(true));
+    }
     if (imageEl) {
       const imageWrap = imageEl.closest('.team-modal__image');
       if (modalPhoto) {
@@ -309,6 +315,7 @@ function initTeamModal() {
   const closeModal = () => {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
+    if (educationEl) educationEl.replaceChildren();
     document.body.style.overflow = '';
   };
 
