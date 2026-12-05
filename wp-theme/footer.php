@@ -144,7 +144,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; <?php echo date('Y'); ?> Баланс Инженерных Систем. Все права защищены. | <a href="<?php echo esc_url(bis_privacy_url()); ?>" class="privacy-link">Политика конфиденциальности</a> | <a href="<?php echo esc_url(home_url('/llms.txt')); ?>">Для LLM</a></p>
+      <p>&copy; <?php echo date('Y'); ?> Баланс Инженерных Систем. Все права защищены. | <a href="<?php echo esc_url(bis_privacy_url()); ?>">Политика конфиденциальности</a> | <a href="<?php echo esc_url(home_url('/llms.txt')); ?>">Для LLM</a></p>
     </div>
   </footer>
 
