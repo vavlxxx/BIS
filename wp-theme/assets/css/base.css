@@ -2633,6 +2633,8 @@ select {
 .footer-bottom p a:focus-visible {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.18em;
 }
 
 .social-links {
