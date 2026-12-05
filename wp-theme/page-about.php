@@ -129,7 +129,7 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                 <div class="about-summary-card">
                     <span class="about-summary-card__value">с 2015 г.</span>
                     <span class="about-summary-card__unit">на рынке</span>
-                    <span class="about-summary-card__label">Безупречная инженерная практика</span>
+                    <span class="about-summary-card__label">безупречная инженерная практика</span>
                 </div>
                 <div class="about-summary-card">
                     <span class="about-summary-card__value">&gt;200</span>
