@@ -12,9 +12,10 @@ function bis_gallery_fields($post) {
     if (!$ready) echo '<div class="notice notice-warning inline"><p>Хранилище S3 пока не подключено. <a href="'.esc_url(admin_url('edit.php?post_type=bis_gallery&page=bis-gallery-s3')).'">Открыть настройки</a></p></div>';
     foreach (array('media'=>'Основное фото или видео','poster'=>'Обложка видео (фото)') as $slot=>$label) {
         $key=$slot==='poster'?'bis_gallery_poster':'bis_gallery_url';
-        echo '<p><strong>'.esc_html($label).'</strong></p><input type="file" data-upload-slot="'.$slot.'" accept="'.($slot==='poster'?'.jpg,.jpeg,.png,.webp':'.jpg,.jpeg,.png,.webp,.mp4,.webm').'" '.disabled(!$ready,true,false).'><p><input type="url" class="widefat" readonly name="'.$key.'" data-upload-result="'.$slot.'" value="'.esc_attr(get_post_meta($post->ID,$key,true)).'"></p>';
+        $accept = '.' . implode(',.', bis_gallery_formats($slot === 'poster'));
+        echo '<p><strong>'.esc_html($label).'</strong></p><input type="file" data-upload-slot="'.$slot.'" accept="'.esc_attr($accept).'" '.disabled(!$ready,true,false).'><p><input type="url" class="widefat" readonly name="'.$key.'" data-upload-result="'.$slot.'" value="'.esc_attr(get_post_meta($post->ID,$key,true)).'"></p>';
     }
-    echo '<progress data-upload-progress value="0" max="100" hidden></progress><p data-upload-status role="status" aria-live="polite"></p><p>Дождитесь завершения загрузки, затем опубликуйте или сохраните материал. Поддерживаются JPG, PNG, WebP, MP4, WebM до 2 ГБ. Файлы идут напрямую в S3.</p></div>';
+    echo '<progress data-upload-progress value="0" max="100" hidden></progress><p data-upload-status role="status" aria-live="polite"></p><p>Дождитесь завершения загрузки, затем опубликуйте или сохраните материал. Предел — 2 ГБ на файл.</p><p>Допустимые расширения: '.esc_html(implode(', ', bis_gallery_formats())).'. Для показа в большинстве браузеров используйте JPG, PNG, WebP или видео MP4 с кодеком H.264.</p></div>';
 }
 function bis_gallery_scripts($hook) {
     if (!in_array($hook,array('post.php','post-new.php'),true) || get_current_screen()->post_type!=='bis_gallery') return;
@@ -35,7 +36,12 @@ function bis_render_gallery($limit=-1) {
         if ($kind==='video') {
             echo '<video controls playsinline preload="none" '.($poster?'poster="'.esc_url($poster).'"':'').' aria-label="'.esc_attr($item->post_title).'"><source src="'.esc_url($url).'"></video>';
         } else echo '<a href="'.esc_url($url).'" data-gallery-photo aria-label="'.esc_attr('Открыть фото: '.$item->post_title).'"><img src="'.esc_url($url).'" alt="'.esc_attr($item->post_title).'" loading="lazy"></a>';
-        echo '<h3>'.esc_html($item->post_title).'</h3><div>'.wpautop(wp_kses_post($item->post_content)).'</div></article>';
+        echo '<h3>'.esc_html($item->post_title).'</h3><div>'.wpautop(wp_kses_post($item->post_content)).'</div>';
+        $extension = strtolower(pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
+        if (in_array($extension, array('heic', 'heif', 'tif', 'tiff', 'jxl', 'mov', 'ogv', 'mkv', 'avi', '3gp', '3g2', 'mpg', 'mpeg'), true)) {
+            echo '<p><a href="'.esc_url($url).'" target="_blank" rel="noopener">Открыть оригинал ('.esc_html(strtoupper($extension)).')</a></p>';
+        }
+        echo '</article>';
     }
     echo '</div><p data-gallery-empty '.($items?'hidden':'').'>Материалы скоро появятся.</p></div>';
 }

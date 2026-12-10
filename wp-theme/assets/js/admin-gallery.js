@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!result.success) throw new Error(result.data?.message || 'Ошибка загрузки.');
     return result.data;
   };
-  const put = (url, file) => new Promise((resolve, reject) => {
+  const put = (url, file, contentType) => new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('PUT', url);
-    xhr.setRequestHeader('Content-Type', file.type);
+    xhr.setRequestHeader('Content-Type', contentType);
     xhr.upload.onprogress = e => { if (e.lengthComputable) progress.value = Math.round(e.loaded / e.total * 100); };
     xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error('S3 отклонил файл. Проверьте ключи и права бакета.'));
     xhr.onerror = () => reject(new Error('Не удалось загрузить файл. Проверьте подключение и CORS в настройках S3.'));
@@ -30,12 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
     status.textContent = 'Загрузка в S3… Не закрывайте страницу.';
     try {
       const signed = await request('bis_gallery_sign_upload', {name:file.name,mime:file.type,size:file.size,slot:input.dataset.uploadSlot});
-      await put(signed.upload_url, file);
+      await put(signed.upload_url, file, signed.content_type || file.type);
       const result = await request('bis_gallery_complete_upload', {ticket:signed.ticket});
       root.querySelector(`[data-upload-result="${input.dataset.uploadSlot}"]`).value = result.url;
       status.textContent = 'Файл загружен. Сохраните или опубликуйте материал.';
     } catch (error) { status.textContent = error.message; }
     finally {
+      input.value = '';
       busy = false; inputs.forEach(el => { el.disabled = false; });
       if (window.wp?.data?.dispatch) window.wp.data.dispatch('core/editor')?.unlockPostSaving('bis-gallery-upload');
     }

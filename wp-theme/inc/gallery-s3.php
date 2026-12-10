@@ -12,10 +12,55 @@ function bis_s3_ready($config=null) {
     foreach (array('endpoint','region','bucket','access_key','secret_key','public_url') as $key) if (empty($config[$key])) return false;
     return true;
 }
-function bis_gallery_file_kind($name,$mime) {
-    $ext=strtolower(pathinfo($name,PATHINFO_EXTENSION));
-    $map=array('jpg'=>'image/jpeg','jpeg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','mp4'=>'video/mp4','webm'=>'video/webm');
-    return isset($map[$ext]) && $map[$ext]===$mime ? (strpos($mime,'video/')===0 ? 'video' : 'photo') : '';
+function bis_gallery_file_types() {
+    return array(
+        'jpg' => array('image/jpeg', 'image/pjpeg'),
+        'jpeg' => array('image/jpeg', 'image/pjpeg'),
+        'jpe' => array('image/jpeg', 'image/pjpeg'),
+        'jfif' => array('image/jpeg', 'image/pjpeg'),
+        'png' => array('image/png', 'image/apng'),
+        'apng' => array('image/apng', 'image/png'),
+        'webp' => array('image/webp'),
+        'avif' => array('image/avif'),
+        'gif' => array('image/gif'),
+        'bmp' => array('image/bmp', 'image/x-bmp', 'image/x-ms-bmp'),
+        'tif' => array('image/tiff', 'image/x-tiff'),
+        'tiff' => array('image/tiff', 'image/x-tiff'),
+        'heic' => array('image/heic', 'image/heif'),
+        'heif' => array('image/heif', 'image/heic'),
+        'jxl' => array('image/jxl'),
+        'mp4' => array('video/mp4'),
+        'm4v' => array('video/mp4', 'video/x-m4v'),
+        'webm' => array('video/webm'),
+        'mov' => array('video/quicktime', 'video/mp4'),
+        'ogv' => array('video/ogg', 'application/ogg'),
+        'mkv' => array('video/x-matroska', 'video/matroska'),
+        'avi' => array('video/x-msvideo', 'video/avi', 'video/msvideo'),
+        '3gp' => array('video/3gpp'),
+        '3g2' => array('video/3gpp2'),
+        'mpg' => array('video/mpeg'),
+        'mpeg' => array('video/mpeg'),
+    );
+}
+
+function bis_gallery_formats($photos_only = false) {
+    $extensions = array();
+    foreach (bis_gallery_file_types() as $extension => $types) {
+        if (!$photos_only || strpos($types[0], 'image/') === 0) {
+            $extensions[] = $extension;
+        }
+    }
+    return $extensions;
+}
+
+function bis_gallery_file_content_type($name, $mime) {
+    $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    $types = bis_gallery_file_types()[$extension] ?? array();
+    $mime = strtolower(trim($mime));
+    if (!$types || ($mime !== '' && $mime !== 'application/octet-stream' && !in_array($mime, $types, true))) {
+        return '';
+    }
+    return $types[0];
 }
 function bis_s3_presign($config,$method,$key,$expires=900,$now=null,$content_type='') {
     $now=$now ?? time(); $date=gmdate('Ymd',$now); $timestamp=gmdate('Ymd\THis\Z',$now);
@@ -40,14 +85,16 @@ function bis_gallery_sign_upload() {
     $config=bis_s3_settings();
     if (!bis_s3_ready($config)) wp_send_json_error(array('message'=>'Сначала заполните настройки S3 в разделе Галерея → Хранилище S3.'),400);
     $name=sanitize_file_name(wp_unslash($_POST['name'] ?? '')); $mime=sanitize_text_field(wp_unslash($_POST['mime'] ?? '')); $size=(int)($_POST['size'] ?? 0);
-    $kind=bis_gallery_file_kind($name,$mime);
-    if (!$kind || $size<1 || $size>2*1024*1024*1024) wp_send_json_error(array('message'=>'Разрешены JPG, PNG, WebP, MP4 и WebM до 2 ГБ.'),400);
+    $mime = bis_gallery_file_content_type($name, $mime);
+    if ($mime === '') wp_send_json_error(array('message'=>'Этот формат файла не поддерживается галереей. Допустимые расширения: '.implode(', ', bis_gallery_formats()).'.'),400);
+    if ($size<1 || $size>2*1024*1024*1024) wp_send_json_error(array('message'=>'Файл должен быть больше 0 байт и не превышать 2 ГБ.'),400);
+    $kind = strpos($mime, 'video/') === 0 ? 'video' : 'photo';
     $slot=sanitize_key($_POST['slot'] ?? 'media');
     if (!in_array($slot,array('media','poster'),true) || ($slot==='poster' && $kind!=='photo')) wp_send_json_error(array('message'=>'Обложка должна быть фотографией.'),400);
     $key='gallery/'.$id.'/'.wp_generate_uuid4().'.'.strtolower(pathinfo($name,PATHINFO_EXTENSION));
     $ticket=wp_generate_uuid4();
     set_transient('bis_s3_'.$ticket,array('user'=>get_current_user_id(),'id'=>$id,'key'=>$key,'kind'=>$kind,'mime'=>$mime,'size'=>$size,'slot'=>$slot,'public_url'=>rtrim($config['public_url'],'/').'/'.$key),HOUR_IN_SECONDS);
-    wp_send_json_success(array('upload_url'=>bis_s3_presign($config,'PUT',$key,3600,null,$mime),'ticket'=>$ticket));
+    wp_send_json_success(array('upload_url'=>bis_s3_presign($config,'PUT',$key,3600,null,$mime),'ticket'=>$ticket,'content_type'=>$mime));
 }
 add_action('wp_ajax_bis_gallery_sign_upload','bis_gallery_sign_upload');
 function bis_gallery_complete_upload() {
@@ -102,5 +149,5 @@ function bis_s3_settings_page() {
     echo '</table>';submit_button();echo '</form><h2>Настройка бакета</h2><ol><li>Выдайте ключу доступ только к этому бакету и префиксу gallery/.</li><li>Разрешите публичное чтение файлов gallery/ или подключите публичный CDN. Запись остаётся по подписанным ссылкам.</li><li>Добавьте приведённое ниже правило CORS у провайдера.</li></ol>';
     $origin=wp_parse_url(home_url('/')); $origin=$origin['scheme'].'://'.$origin['host'];
     $cors=array(array('AllowedOrigins'=>array($origin),'AllowedMethods'=>array('PUT','GET','HEAD'),'AllowedHeaders'=>array('Content-Type'),'ExposeHeaders'=>array('ETag'),'MaxAgeSeconds'=>3600));
-    echo '<pre>'.esc_html(wp_json_encode($cors,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)).'</pre><p>Предел прямой загрузки — 2 ГБ на файл. Разрешены JPG, PNG, WebP, MP4 и WebM. Существующие файлы при замене или удалении записи автоматически из бакета не удаляются.</p></div>';
+    echo '<pre>'.esc_html(wp_json_encode($cors,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)).'</pre><p>Предел прямой загрузки — 2 ГБ на файл. Допустимые расширения: '.esc_html(implode(', ', bis_gallery_formats())).'. Существующие файлы при замене или удалении записи автоматически из бакета не удаляются.</p></div>';
 }
