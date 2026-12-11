@@ -217,7 +217,8 @@ function initCardSlider({
   trackSelector,
   cardSelector,
   navSelector,
-  desktopEnabled = true
+  desktopEnabled = true,
+  stepByCard = false
 }) {
   const section = document.querySelector(sectionSelector);
   if (!section) return;
@@ -241,9 +242,9 @@ function initCardSlider({
   const sliderMode = isDesktopMode ? 'desktop' : 'mobile';
   const visibleSlides = isDesktopMode ? 3 : 1;
   const maxStartIndex = Math.max(0, cards.length - visibleSlides);
-  const slidePositions = isDesktopMode
-    ? Array.from({ length: Math.ceil(cards.length / visibleSlides) }, (_, index) => Math.min(index * visibleSlides, maxStartIndex))
-    : cards.map((_, index) => index);
+  const slidePositions = !isDesktopMode || stepByCard
+    ? cards.slice(0, maxStartIndex + 1).map((_, index) => index)
+    : Array.from({ length: Math.ceil(cards.length / visibleSlides) }, (_, index) => Math.min(index * visibleSlides, maxStartIndex));
   const maxSlideIndex = Math.max(0, slidePositions.length - 1);
 
   if (!isEnabled) {
@@ -280,7 +281,9 @@ function initCardSlider({
       return Math.max(0, Math.min(targetCard.offsetLeft, maxScrollLeft));
     }
 
-    const offset = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2;
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = targetCard.getBoundingClientRect();
+    const offset = track.scrollLeft + (cardRect.left + cardRect.width / 2) - (trackRect.left + track.clientLeft + track.clientWidth / 2);
     return Math.max(0, Math.min(Math.round(offset), maxScrollLeft));
   };
 
@@ -654,7 +657,8 @@ function initEquipmentSlider() {
     sectionSelector: '.equipment-section',
     trackSelector: '.equipment-grid',
     cardSelector: '.equipment-card',
-    navSelector: '.equipment-slider-nav'
+    navSelector: '.equipment-slider-nav',
+    stepByCard: true
   });
 }
 

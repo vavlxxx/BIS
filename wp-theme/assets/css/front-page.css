@@ -1667,6 +1667,17 @@
   height: 100%;
 }
 
+@media (max-width: 768px) {
+  .equipment-section .equipment-grid {
+    align-items: flex-start;
+    padding-bottom: 36px;
+  }
+
+  .equipment-section .equipment-grid > .equipment-card {
+    height: auto;
+    min-height: 0;
+  }
+}
 
 
 .experience-content .experience-more {

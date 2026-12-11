@@ -314,6 +314,7 @@ function syncUniformCardHeights() {
       card.style.height = '';
     });
 
+    if (container.classList.contains('equipment-grid') && window.matchMedia('(max-width: 768px)').matches) return;
     if (cards.length < 2) return;
 
     let maxHeight = 0;

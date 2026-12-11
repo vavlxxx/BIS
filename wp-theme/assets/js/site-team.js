@@ -5,8 +5,6 @@ function initTeamSlider() {
 
   const track = slider.querySelector('.team-track');
   const wrap = slider.querySelector('.team-track-wrap');
-  const prevBtn = slider.querySelector('.team-slider__controls .team-prev');
-  const nextBtn = slider.querySelector('.team-slider__controls .team-next');
 
   if (!track || !wrap) return;
 
@@ -36,6 +34,7 @@ function initTeamSlider() {
   let currentIndex = originalSlides.length > 1 ? 1 : 0;
   let slideWidth = 0;
   let isAnimating = false;
+  let animationTimer;
   let isDragging = false;
   let dragStartX = 0;
   let dragStartY = 0;
@@ -72,14 +71,37 @@ function initTeamSlider() {
     hydrateSlidesAround(currentIndex);
   };
 
+  const finishMove = () => {
+    clearTimeout(animationTimer);
+    isAnimating = false;
+    if (originalCount <= 1) return;
+
+    const wrappedIndex = currentIndex === 0 ? originalCount
+      : currentIndex === allSlides.length - 1 ? 1 : currentIndex;
+    if (wrappedIndex !== currentIndex) {
+      currentIndex = wrappedIndex;
+      track.style.transition = 'none';
+      track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
+      if (teamMediaReady) hydrateSlidesAround(currentIndex);
+    }
+  };
+
   const moveTo = (index, animate = true) => {
+    clearTimeout(animationTimer);
     currentIndex = index;
     if (teamMediaReady) {
       hydrateSlidesAround(currentIndex);
     }
-    track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none';
-    track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
-    isAnimating = animate;
+    const transform = `translateX(-${slideWidth * currentIndex}px)`;
+    isAnimating = animate && slideWidth > 0 && track.style.transform !== transform;
+    track.style.transition = isAnimating ? 'transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none';
+    track.style.transform = transform;
+    if (isAnimating) {
+      // A canceled transition may never dispatch transitionend.
+      animationTimer = setTimeout(finishMove, 600);
+    } else {
+      finishMove();
+    }
   };
 
   const setSizes = () => {
@@ -108,9 +130,6 @@ function initTeamSlider() {
     moveTo(currentIndex - 1, true);
   };
 
-  if (prevBtn) prevBtn.addEventListener('click', goPrev);
-  if (nextBtn) nextBtn.addEventListener('click', goNext);
-
   slider.addEventListener('click', (event) => {
     const prev = event.target.closest('.team-prev');
     const next = event.target.closest('.team-next');
@@ -127,26 +146,12 @@ function initTeamSlider() {
 
   track.addEventListener('transitionend', (event) => {
     if (event.target !== track || event.propertyName !== 'transform') return;
-    if (!isAnimating || originalSlides.length <= 1) return;
-    isAnimating = false;
-
-    // Если мы закончили анимацию на клонированном слайде, мгновенно перейдем к соответствующему оригинальному
-    if (currentIndex === 0) {
-      // Находимся на первом клоне, переходим к последнему оригинальному
-      currentIndex = originalCount;
-      track.style.transition = 'none';
-      track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
-    } else if (currentIndex === allSlides.length - 1) {
-      // Находимся на последнем клоне, переходим к первому оригинальному
-      currentIndex = 1;
-      track.style.transition = 'none';
-      track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
-    }
+    if (isAnimating) finishMove();
   });
 
   const handlePointerDown = (event) => {
     if (originalSlides.length <= 1 || isAnimating) return;
-    if (event.target.closest('.team-more') || event.target.closest('.team-nav')) return;
+    if (event.target.closest('button, a')) return;
     isDragging = true;
     dragStartX = event.clientX;
     dragStartY = event.clientY;
@@ -172,7 +177,6 @@ function initTeamSlider() {
       try {
         wrap.releasePointerCapture(event.pointerId);
       } catch (e) {}
-      moveTo(currentIndex, true);
       return;
     }
 
