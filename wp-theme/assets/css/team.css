@@ -350,8 +350,15 @@
 
 .team-controls {
   display: flex;
+  align-items: center;
   gap: 10px;
   z-index: 2;
+}
+
+.team-controls__hint {
+  color: var(--text-light);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
 }
 
 .team-slider > .team-slider__controls {
@@ -361,12 +368,12 @@
 }
 
 .team-nav {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--primary);
+  width: clamp(64px, 18vw, 88px);
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
   background: transparent;
-  color: var(--primary);
+  color: var(--primary-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -375,8 +382,13 @@
 }
 
 .team-nav:hover {
-  background: var(--primary);
-  color: #fff;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+.team-nav:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
 }
 
 .team-nav:disabled {

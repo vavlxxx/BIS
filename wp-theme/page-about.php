@@ -315,18 +315,21 @@ $banner_image = bis_get_page_banner_image_url($page_id);
                         <?php endforeach; ?>
                     </div>
                 </div>
-                <div class="team-controls team-slider__controls" aria-label="Навигация по команде">
-                    <button class="team-nav team-prev" type="button" aria-label="Предыдущий сотрудник">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <button class="team-nav team-next" type="button" aria-label="Следующий сотрудник">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
+                <?php if (count($team_members) > 1) : ?>
+                  <div class="team-controls team-slider__controls" role="group" aria-label="Навигация по команде">
+                      <button class="team-nav team-prev" type="button" aria-label="Предыдущий сотрудник">
+                          <svg width="64" height="24" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                              <path d="M61 12H3M12 3L3 12L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                      </button>
+                      <span class="team-controls__hint">Листайте</span>
+                      <button class="team-nav team-next" type="button" aria-label="Следующий сотрудник">
+                          <svg width="64" height="24" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                              <path d="M3 12H61M52 3L61 12L52 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                      </button>
+                  </div>
+                <?php endif; ?>
             </div>
         <?php else : ?>
             <div class="team-empty">
