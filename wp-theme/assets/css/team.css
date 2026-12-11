@@ -382,7 +382,6 @@
 }
 
 .team-nav:hover {
-  background: var(--bg);
   color: var(--dark);
 }
 
