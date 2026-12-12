@@ -1667,15 +1667,55 @@
   height: 100%;
 }
 
+.equipment-description-details {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .equipment-section .equipment-grid {
-    align-items: flex-start;
+    align-items: stretch;
     padding-bottom: 36px;
   }
 
   .equipment-section .equipment-grid > .equipment-card {
     height: auto;
     min-height: 0;
+  }
+
+  .equipment-section .equipment-description-full {
+    display: none;
+  }
+
+  .equipment-description-details {
+    display: block;
+  }
+
+  .equipment-description-details summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .equipment-description-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .equipment-description-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    color: var(--text-light);
+  }
+
+  .equipment-description-more {
+    display: block;
+    margin: 8px 0;
+    color: var(--primary-dark);
+    text-decoration: underline;
+  }
+
+  .equipment-description-details[open] .equipment-description-preview {
+    display: none;
   }
 }
 

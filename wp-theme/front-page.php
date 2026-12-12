@@ -410,7 +410,19 @@ $has_hero_slider = !empty($hero_images);
             <div class="equipment-content">
               <h3><?php the_title(); ?></h3>
               <?php if (!empty($description)) : ?>
-                <p class="experience-description"><?php echo esc_html($description); ?></p>
+                <?php $equipment_preview = wp_trim_words($description, 18, '…'); ?>
+                <?php if ($equipment_preview !== wp_strip_all_tags($description)) : ?>
+                  <p class="experience-description equipment-description-full"><?php echo esc_html($description); ?></p>
+                  <details class="equipment-description-details">
+                    <summary>
+                      <span class="equipment-description-preview"><?php echo esc_html($equipment_preview); ?></span>
+                      <span class="equipment-description-more">Полное описание</span>
+                    </summary>
+                    <p class="experience-description"><?php echo esc_html($description); ?></p>
+                  </details>
+                <?php else : ?>
+                  <p class="experience-description"><?php echo esc_html($description); ?></p>
+                <?php endif; ?>
               <?php endif; ?>
             </div>
           </div>
