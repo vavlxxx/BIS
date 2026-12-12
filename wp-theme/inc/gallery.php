@@ -26,22 +26,49 @@ function bis_gallery_items($limit=-1) {
     return get_posts(array('post_type'=>'bis_gallery','post_status'=>'publish','posts_per_page'=>$limit,'orderby'=>'date','order'=>'DESC','meta_query'=>array(array('key'=>'bis_gallery_url','value'=>'','compare'=>'!='))));
 }
 function bis_render_gallery($limit=-1) {
-    $items=bis_gallery_items($limit);
-    echo '<div data-gallery-section><nav class="bis-filter-tabs" aria-label="Тип материалов">';
-    foreach (array('all'=>'Все','photo'=>'Фото','video'=>'Видео') as $kind=>$label) echo '<button type="button" class="btn '.($kind==='all'?'btn-primary':'btn-outline').'" data-gallery-filter="'.$kind.'" aria-pressed="'.($kind==='all'?'true':'false').'">'.$label.'</button>';
-    echo '</nav><div class="bis-gallery-grid">';
-    foreach ($items as $item) {
-        $url=get_post_meta($item->ID,'bis_gallery_url',true); $kind=get_post_meta($item->ID,'bis_gallery_kind',true); $poster=get_post_meta($item->ID,'bis_gallery_poster',true);
-        echo '<article class="bis-gallery-card" data-gallery-kind="'.esc_attr($kind).'">';
-        if ($kind==='video') {
-            echo '<video controls playsinline preload="none" '.($poster?'poster="'.esc_url($poster).'"':'').' aria-label="'.esc_attr($item->post_title).'"><source src="'.esc_url($url).'"></video>';
-        } else echo '<a href="'.esc_url($url).'" data-gallery-photo aria-label="'.esc_attr('Открыть фото: '.$item->post_title).'"><img src="'.esc_url($url).'" alt="'.esc_attr($item->post_title).'" loading="lazy"></a>';
-        echo '<h3>'.esc_html($item->post_title).'</h3><div>'.wpautop(wp_kses_post($item->post_content)).'</div>';
-        $extension = strtolower(pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
-        if (in_array($extension, array('heic', 'heif', 'tif', 'tiff', 'jxl', 'mov', 'ogv', 'mkv', 'avi', '3gp', '3g2', 'mpg', 'mpeg'), true)) {
-            echo '<p><a href="'.esc_url($url).'" target="_blank" rel="noopener">Открыть оригинал ('.esc_html(strtoupper($extension)).')</a></p>';
-        }
-        echo '</article>';
-    }
-    echo '</div><p data-gallery-empty '.($items?'hidden':'').'>Материалы скоро появятся.</p></div>';
+    $items = bis_gallery_items($limit);
+    ?>
+    <div data-gallery-section>
+        <nav class="bis-filter-tabs" aria-label="Тип материалов">
+            <?php foreach (array('all' => 'Все', 'photo' => 'Фото', 'video' => 'Видео') as $filter => $label) : ?>
+                <button type="button" class="btn <?php echo $filter === 'all' ? 'btn-primary' : 'btn-outline'; ?>" data-gallery-filter="<?php echo esc_attr($filter); ?>" aria-pressed="<?php echo $filter === 'all' ? 'true' : 'false'; ?>"><?php echo esc_html($label); ?></button>
+            <?php endforeach; ?>
+        </nav>
+        <div class="bis-gallery-grid">
+            <?php foreach ($items as $item) :
+                $url = get_post_meta($item->ID, 'bis_gallery_url', true);
+                $is_video = get_post_meta($item->ID, 'bis_gallery_kind', true) === 'video';
+                $poster = $is_video ? get_post_meta($item->ID, 'bis_gallery_poster', true) : $url;
+                $title = $item->post_title;
+                $label = ($is_video ? 'Воспроизвести видео: ' : 'Открыть фото: ') . $title;
+                ?>
+                <article class="bis-gallery-card" data-gallery-kind="<?php echo $is_video ? 'video' : 'photo'; ?>">
+                    <a class="bis-gallery-preview" href="<?php echo esc_url($url); ?>" <?php echo $is_video ? 'data-gallery-video' : 'data-gallery-photo'; ?> data-gallery-title="<?php echo esc_attr($title); ?>" aria-label="<?php echo esc_attr($label); ?>">
+                        <?php if ($poster) : ?>
+                            <img src="<?php echo esc_url($poster); ?>" alt="" loading="lazy" decoding="async">
+                        <?php endif; ?>
+                        <?php if ($is_video) : ?>
+                            <span class="bis-gallery-play" aria-hidden="true"></span>
+                        <?php endif; ?>
+                    </a>
+                    <h3><?php echo esc_html($title); ?></h3>
+                    <div><?php echo wpautop(wp_kses_post($item->post_content)); ?></div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p data-gallery-empty <?php echo $items ? 'hidden' : ''; ?>>Материалы скоро появятся.</p>
+        <?php if ($items) : ?>
+            <dialog class="bis-gallery-dialog" data-gallery-dialog aria-label="Просмотр галереи">
+                <button class="btn bis-gallery-dialog__close" type="button" data-gallery-close autofocus>Закрыть</button>
+                <button class="btn bis-gallery-dialog__previous" type="button" data-gallery-step="-1" aria-label="Предыдущее фото" hidden><span aria-hidden="true">‹</span></button>
+                <div class="bis-gallery-dialog__content">
+                    <div class="bis-gallery-dialog__media" data-gallery-media></div>
+                    <p class="bis-gallery-dialog__status" data-gallery-status aria-live="polite"></p>
+                    <p data-gallery-error hidden>Браузер не смог открыть файл. <a data-gallery-original target="_blank" rel="noopener">Открыть оригинал</a></p>
+                </div>
+                <button class="btn bis-gallery-dialog__next" type="button" data-gallery-step="1" aria-label="Следующее фото" hidden><span aria-hidden="true">›</span></button>
+            </dialog>
+        <?php endif; ?>
+    </div>
+    <?php
 }
