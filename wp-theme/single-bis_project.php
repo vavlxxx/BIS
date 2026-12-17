@@ -196,13 +196,14 @@ get_header();
 
                         <div class="project-consultation__field full project-consultation__consent">
                             <?php bis_render_form_consent(); ?>
-                            <label>
+                            <label class="form-consent__label">
                                 <input type="checkbox" name="marketing">
-                                Я соглашаюсь на получение информационных рассылок и другой коммуникации от БИС.
+                                <span>Я соглашаюсь на получение информационных рассылок и другой коммуникации от БИС.</span>
                             </label>
                         </div>
                         <?php echo bis_render_captcha(); ?>
                         <div class="project-consultation__actions full">
+                            <div class="project-consultation__privacy-error" role="alert"></div>
                             <button type="submit" class="btn btn-primary">Отправить</button>
                         </div>
                     </form>

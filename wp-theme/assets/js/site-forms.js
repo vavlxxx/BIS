@@ -1101,12 +1101,19 @@ function validateFormFields(form) {
   return isValid;
 }
 
+function fieldErrorContainer(field) {
+  if (field.name === 'privacy') {
+    return field.form?.querySelector('.project-consultation__privacy-error') || field.parentElement;
+  }
+  return field.parentElement;
+}
+
 function showError(field, message) {
   field.classList.add('error');
   field.setAttribute('aria-invalid', 'true');
   field.style.borderColor = '#ef4444';
 
-  let errorElement = field.parentElement.querySelector('.error-message');
+  let errorElement = fieldErrorContainer(field).querySelector('.error-message');
   if (!errorElement) {
     errorElement = document.createElement('span');
     errorElement.className = 'error-message';
@@ -1114,7 +1121,7 @@ function showError(field, message) {
     errorElement.style.fontSize = '13px';
     errorElement.style.marginTop = '4px';
     errorElement.style.display = 'block';
-    field.parentElement.appendChild(errorElement);
+    fieldErrorContainer(field).appendChild(errorElement);
   }
   errorElement.textContent = message;
 }
@@ -1125,7 +1132,7 @@ function clearError(field) {
   field.removeAttribute('aria-invalid');
   field.style.borderColor = '';
 
-  const errorElement = field.parentElement.querySelector('.error-message');
+  const errorElement = fieldErrorContainer(field).querySelector('.error-message');
   if (errorElement) errorElement.remove();
 }
 

@@ -134,6 +134,11 @@
   margin-bottom: 12px;
 }
 
+.estimate-form-container .form-consent__label {
+  display: flex;
+  gap: 10px;
+}
+
 .estimate-form-container label {
   display: block;
   margin-bottom: 4px;

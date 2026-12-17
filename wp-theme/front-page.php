@@ -163,7 +163,7 @@ $has_hero_slider = !empty($hero_images);
                 <p class="tech-supervision__banner-desc">Наша команда сама занимается обследованием, испытаниями и наладкой. Мы видим взаимосвязь проекта, автоматики и оборудования, поэтому выявляем причину отклонений, а не просто фиксируем ошибку.</p>
             </div>
             <div class="tech-supervision__banner-action">
-                <a href="#contact" class="btn btn-primary tech-supervision__btn">
+                <a href="#services" class="btn btn-primary tech-supervision__btn">
                     Подробнее об услугах <span aria-hidden="true">→</span>
                 </a>
             </div>

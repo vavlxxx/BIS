@@ -1227,11 +1227,7 @@
   margin-bottom: 8px;
 }
 
-.project-consultation__consent input {
-  width: auto !important;
-}
-
-.project-consultation__field input,
+.project-consultation__field input:not([type="checkbox"]),
 .project-consultation__field textarea,
 .project-consultation__field select {
   width: 100%;
@@ -1262,10 +1258,20 @@
   color: var(--text-light);
 }
 
-.project-consultation__consent label {
+.project-consultation__consent > * {
+  flex: 1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.project-consultation__consent .form-consent__label {
   display: flex;
-  gap: 10px;
-  align-items: center;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.project-consultation__privacy-error:not(:empty) {
+  margin-bottom: 8px;
 }
 
 .project-consultation__actions {
