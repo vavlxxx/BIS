@@ -3,7 +3,7 @@
 Template Name: Главная
 */
 get_header();
-$hero_screens = bis_get_hero_slides();
+$hero_screens = bis_get_homepage_hero_slides();
 $hero_images = array_column($hero_screens, 'image');
 $has_hero_slider = !empty($hero_images);
 ?>
@@ -41,14 +41,18 @@ $has_hero_slider = !empty($hero_images);
     <div class="grid-pattern"></div>
     <?php if ($has_hero_slider) : ?>
     <div class="hero-content hero-content--screens">
-      <div class="hero-screens">
+      <div class="hero-screens<?php echo !empty($hero_screens[0]['results']) ? ' hero-screens--with-results' : ''; ?>">
       <?php foreach ($hero_screens as $index => $slide) : ?>
-        <div class="hero-screen <?php echo $index === 0 ? 'active' : ''; ?>" data-hero-screen aria-hidden="<?php echo $index === 0 ? 'false' : 'true'; ?>" <?php echo $index === 0 ? '' : 'inert'; ?>>
+        <div class="hero-screen<?php echo !empty($slide['results']) ? ' hero-screen--results' : ''; ?> <?php echo $index === 0 ? 'active' : ''; ?>" data-hero-screen aria-hidden="<?php echo $index === 0 ? 'false' : 'true'; ?>" <?php echo $index === 0 ? '' : 'inert'; ?>>
           <?php $heading = $index === 0 ? 'h1' : 'h2'; ?>
           <?php if ($slide['title'] !== '') : ?>
           <<?php echo $heading; ?> class="typing-title hero-screen__title"><?php echo esc_html($slide['title']); ?></<?php echo $heading; ?>>
           <?php endif; ?>
-          <p class="hero-subtitle"><?php echo esc_html($slide['text']); ?></p>
+          <?php if (!empty($slide['results'])) : ?>
+            <?php get_template_part('template-parts/hero-results'); ?>
+          <?php else : ?>
+            <p class="hero-subtitle"><?php echo esc_html($slide['text']); ?></p>
+          <?php endif; ?>
           <?php if ($slide['button'] !== '') : ?>
           <div class="hero-cta">
             <?php if ($slide['url'] !== '') : ?>

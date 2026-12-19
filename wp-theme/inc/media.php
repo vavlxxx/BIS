@@ -192,3 +192,37 @@ function bis_filter_site_icon_meta_tags($meta_tags) {
 }
 add_filter('site_icon_meta_tags', 'bis_filter_site_icon_meta_tags', 10, 1);
 
+
+/** Legacy attachment permalinks must resolve to the original media file. */
+function bis_redirect_attachment_to_file() {
+    if (!is_attachment()) {
+        return;
+    }
+
+    $attachment_id = get_queried_object_id();
+    $status = get_post_status($attachment_id);
+    if ($status !== 'publish' && !current_user_can('read_post', $attachment_id)) {
+        return;
+    }
+
+    $url = wp_get_attachment_url($attachment_id);
+    if ($url && wp_redirect($url, 301, 'BIS Media')) {
+        exit;
+    }
+}
+add_action('template_redirect', 'bis_redirect_attachment_to_file', 1);
+
+function bis_noindex_attachment_pages($robots) {
+    if (is_attachment()) {
+        $robots['noindex'] = true;
+        unset($robots['index']);
+    }
+    return $robots;
+}
+add_filter('wp_robots', 'bis_noindex_attachment_pages');
+
+function bis_exclude_attachments_from_sitemaps($post_types) {
+    unset($post_types['attachment']);
+    return $post_types;
+}
+add_filter('wp_sitemaps_post_types', 'bis_exclude_attachments_from_sitemaps');

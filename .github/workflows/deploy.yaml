@@ -55,6 +55,9 @@ jobs:
           php tests/hero-slider.php
           node --test tests/hero-slider.test.js
 
+      - name: Test landing page and attachment links
+        run: php tests/landing-pages.php
+
       - name: Test object carousel content and images
         run: php tests/object-carousel.php
 

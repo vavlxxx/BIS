@@ -11,6 +11,7 @@ require_once get_template_directory() . '/inc/hero-slider.php';
 require_once get_template_directory() . '/inc/admin-tools.php';
 require_once get_template_directory() . '/inc/request-handlers.php';
 require_once get_template_directory() . '/inc/media.php';
+require_once get_template_directory() . '/inc/landing-patterns.php';
 require_once get_template_directory() . '/inc/content-models.php';
 require_once get_template_directory() . '/inc/service-tag-import.php';
 require_once get_template_directory() . '/inc/content-overrides.php';
@@ -56,6 +57,7 @@ function bis_theme_scripts() {
     wp_enqueue_script('bis-site-navigation', get_template_directory_uri() . '/assets/js/site-navigation.js', array(), bis_get_asset_version('assets/js/site-navigation.js'), true);
     wp_enqueue_script('bis-site-home', get_template_directory_uri() . '/assets/js/site-home.js', array('bis-site-forms'), bis_get_asset_version('assets/js/site-home.js'), true);
     wp_enqueue_script('bis-site-team', get_template_directory_uri() . '/assets/js/site-team.js', array(), bis_get_asset_version('assets/js/site-team.js'), true);
+    wp_enqueue_script('bis-landing-carousel', get_template_directory_uri() . '/assets/js/landing-carousel.js', array(), bis_get_asset_version('assets/js/landing-carousel.js'), true);
     wp_enqueue_script('bis-site-project', get_template_directory_uri() . '/assets/js/site-project.js', array('bis-site-forms'), bis_get_asset_version('assets/js/site-project.js'), true);
     wp_enqueue_script('bis-site-news-ajax', get_template_directory_uri() . '/assets/js/site-news-ajax.js', array(), bis_get_asset_version('assets/js/site-news-ajax.js'), true);
 

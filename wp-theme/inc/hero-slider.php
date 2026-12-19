@@ -24,6 +24,27 @@ function bis_get_hero_slides($include_hidden = false) {
     if (!is_array($images)) return array();
     return array_map(function ($image) { return array_merge(bis_hero_default_slide(), array('image'=>esc_url_raw($image))); }, array_values(array_filter($images, 'is_string')));
 }
+// The results slide is displayed ahead of the existing, independently editable slides.
+function bis_get_homepage_hero_slides() {
+    $slides = bis_get_hero_slides();
+    if (!get_option('bis_hero_show_results', true)) {
+        return $slides;
+    }
+
+    if (!$slides) {
+        $slides[] = bis_hero_default_slide();
+    }
+    $results = array_merge(bis_hero_default_slide(), array(
+        'image' => get_template_directory_uri() . '/assets/img/bg2.webp',
+        'title' => 'Опыт, подтверждённый результатами',
+        'text' => 'Экономия после ПНР',
+        'button' => '',
+        'results' => true,
+    ));
+    array_unshift($slides, $results);
+    return $slides;
+}
+
 function bis_hero_interval_seconds($value = null) {
     if ($value === null) $value = get_option('bis_hero_interval', 7);
     return max(3, min(60, (int) $value));

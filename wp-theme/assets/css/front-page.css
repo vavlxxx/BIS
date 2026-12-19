@@ -3825,3 +3825,53 @@
 .hero-dot[aria-pressed="true"]::after, .hero-dot:hover::after, .hero-dot:focus-visible::after { background: var(--primary); opacity: 1; transform: scale(1.3); }
 @media (max-width: 600px) { .hero .hero-screen__title { min-height: 0; letter-spacing: -0.5px; } }
 @media (prefers-reduced-motion: reduce) { .hero-screen, .hero-slide { transition: none; } }
+
+/* Results and economic benefits on the first hero slide. */
+.hero .hero-screen--results .hero-screen__title {
+  min-height: 0;
+  max-width: none;
+}
+.hero-screens--with-results { grid-template-rows: auto; }
+.hero-screens--with-results .hero-screen {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+}
+.hero-screens--with-results .hero-screen--results { gap: 12px; }
+.hero-results { color: var(--bg); width: 100%; }
+.hero-results__lead { color: var(--bg); font-size: var(--font-size-medium); font-weight: var(--font-weight-semibold); margin-bottom: 16px; }
+.hero-results__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hero-results__grid > div {
+  min-width: 0;
+  background: color-mix(in srgb, var(--dark) 77%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bg) 26%, transparent);
+  padding: clamp(12px, 1.6vw, 24px);
+  overflow-wrap: anywhere;
+}
+.hero-results__grid .hero-results__metric { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--primary); }
+.hero-results__metric strong, .hero-results__guarantee > strong {
+  display: block;
+  color: var(--primary);
+  font-size: clamp(26px, 3.2vw, 48px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-results__metric small { font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
+.hero-results__grid p, .hero-results__grid span { color: var(--bg); font-size: var(--font-size-small); line-height: 1.45; }
+.hero-results__grid h3 { color: var(--bg); font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); line-height: 1.35; margin-bottom: 6px; }
+.hero-results__grid .hero-results__guarantee { grid-column: span 2; display: flex; align-items: flex-start; gap: 20px; background: color-mix(in srgb, var(--primary-dark) 45%, var(--dark)); border-color: var(--primary); }
+.hero-results__guarantee > strong { flex-shrink: 0; }
+@media (max-width: 900px) {
+  .hero-results__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hero-screen--results .hero-screen__title { text-align: left; }
+  .hero-results__grid { gap: 8px; }
+  .hero-results__grid .hero-results__guarantee { gap: 12px; }
+  .hero-results__grid > div { padding: 12px; }
+  .hero-results__metric small { display: block; margin-top: 4px; }
+}
