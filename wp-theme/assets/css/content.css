@@ -4194,3 +4194,51 @@ body.bis-has-video-card-bottom-right .floating-estimate-wrapper {
   .bis-landing-carousel__full-size { flex-basis: 100%; }
   .service-article__content h2 { margin-top: 1.2em; }
 }
+
+/* Compact, editorial photo slides with readable text alongside the images. */
+.wp-block-gallery.bis-pnr-photo-slides {
+  max-width: 1080px;
+  align-items: stretch;
+}
+.wp-block-gallery.bis-pnr-photo-slides > .wp-block-image {
+  display: grid !important;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  background: var(--bg-alt);
+}
+.wp-block-gallery.bis-pnr-photo-slides > .wp-block-image img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  align-self: stretch;
+}
+.wp-block-gallery.has-nested-images.bis-pnr-photo-slides > .wp-block-image figcaption {
+  position: static !important;
+  display: block;
+  max-height: none;
+  width: auto;
+  margin: 0;
+  padding: clamp(20px, 3vw, 40px);
+  overflow: visible;
+  background: transparent !important;
+  color: var(--text);
+  text-shadow: none;
+  text-align: left;
+  font-size: var(--font-size-body);
+  line-height: 1.65;
+}
+.wp-block-gallery.bis-pnr-photo-slides figcaption strong {
+  display: block;
+  color: var(--primary-dark);
+  font-size: var(--font-size-h4);
+  line-height: 1.25;
+}
+.wp-block-gallery.bis-pnr-photo-slides figcaption br { display: none; }
+.wp-block-gallery.bis-pnr-photo-slides figcaption strong { margin-bottom: 12px; }
+.bis-pnr-photo-slides + .bis-landing-carousel__controls .bis-landing-carousel__full-size { display: none; }
+@media (max-width: 760px) {
+  .wp-block-gallery.bis-pnr-photo-slides > .wp-block-image {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+}

@@ -1,50 +1,34 @@
 <?php
-/** Reusable service-page blocks, with a gallery made from the supplied PNR presentation. */
+/** Reusable service-page blocks, with an illustrated PNR workflow. */
 function bis_pnr_gallery_blocks() {
-    $captions = array(
-        'Наладка инженерных систем — вопросы и ответы',
-        'ПНР — комплекс мероприятий по регулировке инженерных систем для достижения проектных показателей',
-        'Зачем нужна наладка — для комфортного микроклимата в помещении',
-        'Комфортная атмосфера для работы',
-        'Комфортные условия в торговых помещениях',
-        'Комфортные условия в офисе',
-        'Последствия некомфортного микроклимата — холод и жара',
-        'Стоимость ПНР — 7–10% от стоимости раздела',
-        'ПНР в договоре монтажников и их другие ответственные задачи',
-        'Задачи монтажников: рабочая документация, оборудование, управление проектом, монтаж и исполнительная документация',
-        'Почему наладку лучше поручать специалистам: сроки, стоимость и монтажные дефекты',
-        'Пример дефекта: деформированный воздуховод',
-        'Пример дефекта: негерметичность соединений',
-        'Пример дефекта: перегиб гибкого воздуховода',
-        'Последствия дефектов монтажа: потери воздуха, снижение эффективности отопления, проблемы противодымных систем',
-        'Наладка силами профильных специалистов',
-        'В цену ПНР входят программа наладки, проверка систем, фотоотчёт, испытания, наладка, паспорта и протоколы',
-        'Куда обратиться за пусконаладкой — БИС',
-        'Расходы на наладку предусмотрены сметой строительно-монтажных работ',
-        'Испытания воздуховодов на герметичность до возведения строительных конструкций',
+    $slides = array(
+        array('diagnostics', 'Обследование и измерения', 'Проверяем фактическое исполнение систем, измеряем расходы воздуха и выявляем монтажные дефекты до сдачи объекта.', 'Инженеры проводят обследование вентиляционного оборудования'),
+        array('adjustment', 'Настройка инженерных систем', 'Регулируем оборудование и балансируем сеть, чтобы системы работали в соответствии с проектными параметрами.', 'Инженер настраивает приточную вентиляционную установку'),
+        array('automation', 'Испытания и контроль результата', 'Проверяем работу автоматики и оборудования, фиксируем результаты испытаний и оформляем паспорта и протоколы.', 'Инженер проверяет шкаф управления инженерными системами'),
     );
-    $gallery = '<!-- wp:gallery {"linkTo":"none","imageCrop":false,"className":"bis-landing-carousel bis-pnr-slides"} -->'
-        . '<figure class="wp-block-gallery has-nested-images columns-default bis-landing-carousel bis-pnr-slides">';
-    foreach ($captions as $index => $caption) {
-        $url = get_template_directory_uri() . '/assets/img/pnr-slides/' . sprintf('%02d', $index + 1) . '.webp';
+    $gallery = '<!-- wp:gallery {"linkTo":"none","imageCrop":false,"className":"bis-landing-carousel bis-pnr-slides bis-pnr-photo-slides"} -->'
+        . '<figure class="wp-block-gallery has-nested-images columns-default bis-landing-carousel bis-pnr-slides bis-pnr-photo-slides">';
+    foreach ($slides as list($filename, $title, $description, $alt)) {
+        $url = get_template_directory_uri() . '/assets/img/pnr-photos/' . $filename . '.webp';
         $gallery .= '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->'
-            . '<figure class="wp-block-image size-full"><img src="' . esc_url($url) . '" alt="' . esc_attr($caption) . '"/></figure>'
+            . '<figure class="wp-block-image size-full"><img src="' . esc_url($url) . '" alt="' . esc_attr($alt) . '"/>'
+            . '<figcaption class="wp-element-caption"><strong>' . esc_html($title) . '</strong><br>' . esc_html($description) . '</figcaption></figure>'
             . '<!-- /wp:image -->';
     }
     return $gallery . '</figure><!-- /wp:gallery -->';
 }
 
 function bis_pnr_presentation_blocks() {
-    return '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Пусконаладочные работы: вопросы и ответы</h3><!-- /wp:heading -->'
+    return '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Как проходят пусконаладочные работы</h3><!-- /wp:heading -->'
         . bis_pnr_gallery_blocks();
 }
 
 function bis_register_landing_patterns() {
     register_block_pattern_category('bis-landing', array('label' => 'БИС — посадочные страницы'));
     register_block_pattern('bis/pnr-presentation', array(
-        'title' => 'ПНР — слайдер вопросов и ответов',
+        'title' => 'ПНР — этапы работ с фотографиями',
         'categories' => array('bis-landing'),
-        'description' => 'Галерея из презентации о пусконаладочных работах. Слайды можно заменить и переставить в редакторе.',
+        'description' => 'Три слайда с фотографиями и текстом об этапах пусконаладочных работ.',
         'content' => bis_pnr_presentation_blocks(),
     ));
     register_block_pattern('bis/service-image-text', array(
@@ -52,7 +36,7 @@ function bis_register_landing_patterns() {
         'categories' => array('bis-landing'),
         'content' => '<!-- wp:columns {"className":"bis-landing-highlight"} --><div class="wp-block-columns bis-landing-highlight">'
             . '<!-- wp:column --><div class="wp-block-column"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->'
-            . '<figure class="wp-block-image size-full"><img src="' . esc_url(get_template_directory_uri() . '/assets/img/bg2.webp') . '" alt="Инженерные системы"/></figure><!-- /wp:image --></div><!-- /wp:column -->'
+            . '<figure class="wp-block-image size-full"><img src="' . esc_url(get_template_directory_uri() . '/assets/img/pnr-photos/diagnostics.webp') . '" alt="Инженерные системы"/></figure><!-- /wp:image --></div><!-- /wp:column -->'
             . '<!-- wp:column --><div class="wp-block-column"><!-- wp:heading --><h2 class="wp-block-heading">Что входит в услугу</h2><!-- /wp:heading -->'
             . '<!-- wp:paragraph --><p>Опишите основные работы и результат для заказчика.</p><!-- /wp:paragraph --></div><!-- /wp:column -->'
             . '</div><!-- /wp:columns -->',
@@ -73,12 +57,18 @@ add_action('init', 'bis_register_landing_patterns');
 /** Supply the presentation on the requested existing service until it is placed in the editor. */
 function bis_service_needs_pnr_presentation($service_id, $content) {
     $service = get_post($service_id);
-    if (!$service || $service->post_name !== 'obshcheobmennaya-ventilyatsiya' || !$service->post_parent) {
+    if (!$service || strpos($content, 'bis-landing-carousel') !== false) {
+        return false;
+    }
+    $pnr_slug = 'kompleks-puskonaladochnykh-rabot-pnr-inzhenernykh-sistem';
+    if ($service->post_name === $pnr_slug && !$service->post_parent) {
+        return true;
+    }
+    if ($service->post_name !== 'obshcheobmennaya-ventilyatsiya' || !$service->post_parent) {
         return false;
     }
     $parent = get_post($service->post_parent);
-    return $parent && $parent->post_name === 'kompleks-puskonaladochnykh-rabot-pnr-inzhenernykh-sistem'
-        && strpos($content, 'bis-landing-carousel') === false;
+    return $parent && $parent->post_name === $pnr_slug;
 }
 
 /** Insert the default gallery after the introduction, preserving the stored article blocks. */

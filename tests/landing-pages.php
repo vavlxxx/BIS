@@ -3,6 +3,7 @@ function add_action(...$args) {}
 function add_filter(...$args) {}
 function get_template_directory_uri() { return 'https://example.com/theme'; }
 function esc_url($value) { return htmlspecialchars($value, ENT_QUOTES); }
+function esc_html($value) { return htmlspecialchars($value, ENT_QUOTES); }
 function esc_attr($value) { return htmlspecialchars($value, ENT_QUOTES); }
 function check($condition, $message) { if (!$condition) throw new RuntimeException($message); }
 
@@ -52,10 +53,12 @@ check(bis_service_needs_pnr_presentation(759, '<p>Intro</p>'), 'Presentation is 
 check(!bis_service_needs_pnr_presentation(123, ''), 'Other service with same slug is unaffected');
 check(!bis_service_needs_pnr_presentation(759, 'bis-landing-carousel'), 'Gallery inserted in editor prevents duplicate rendering');
 $gallery = bis_pnr_gallery_blocks();
-check(substr_count($gallery, '<!-- wp:image ') === 20, 'Gallery contains all 20 presentation slides');
-for ($index = 1; $index <= 20; $index++) {
-    $image = sprintf('%02d.webp', $index);
-    check(is_file(__DIR__ . '/../wp-theme/assets/img/pnr-slides/' . $image), 'Presentation slide is packaged: ' . $image);
-    check(strpos($gallery, '/pnr-slides/' . $image) !== false, 'Gallery references slide: ' . $image);
+check(bis_service_needs_pnr_presentation(756, '<p>Intro</p>'), 'Presentation is enabled on the parent PNR service');
+check(substr_count($gallery, '<!-- wp:image ') === 3, 'Gallery contains exactly three photo slides');
+check(substr_count($gallery, '<figcaption') === 3, 'Every slide has editable text');
+foreach (array('diagnostics', 'adjustment', 'automation') as $filename) {
+    $image = $filename . '.webp';
+    check(is_file(__DIR__ . '/../wp-theme/assets/img/pnr-photos/' . $image), 'Photo is packaged: ' . $image);
+    check(strpos($gallery, '/pnr-photos/' . $image) !== false, 'Gallery references photo: ' . $image);
 }
 echo "Landing page and attachment checks passed\n";
