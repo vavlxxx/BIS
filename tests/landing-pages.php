@@ -1,6 +1,7 @@
 <?php
 function add_action(...$args) {}
 function add_filter(...$args) {}
+function remove_filter(...$args) {}
 function get_template_directory_uri() { return 'https://example.com/theme'; }
 function esc_url($value) { return preg_match("~^https?://~i", $value) ? htmlspecialchars($value, ENT_QUOTES) : ''; }
 function esc_html($value) { return htmlspecialchars($value, ENT_QUOTES); }
@@ -14,7 +15,8 @@ $redirect = null;
 function is_attachment() { return $GLOBALS['attachment']; }
 function get_queried_object_id() { return 231; }
 function get_post_status($id) { return $GLOBALS['media_status']; }
-function current_user_can(...$args) { return false; }
+$can_edit = false;
+function current_user_can(...$args) { return $GLOBALS['can_edit']; }
 function wp_get_attachment_url($id) { return $GLOBALS['media_url']; }
 function wp_redirect($url, $status, $by) {
     $GLOBALS['redirect'] = array($url, $status, $by);
@@ -60,6 +62,42 @@ $posts = array(
     456 => (object) array('post_name' => 'other', 'post_parent' => 0),
 );
 function get_post($id) { return $GLOBALS['posts'][$id] ?? null; }
+foreach ($posts as $id => $post) {
+    $post->post_type = 'bis_service';
+    $post->post_content = '<!-- wp:paragraph --><p>Intro</p><!-- /wp:paragraph --><!-- wp:cover --><div>Cover</div><!-- /wp:cover --><!-- wp:paragraph --><p>Details</p><!-- /wp:paragraph -->';
+}
+$meta = array();
+function get_post_meta($id, $key, $single = false) { return $GLOBALS['meta'][$id][$key] ?? ''; }
+function metadata_exists($type, $id, $key) { return isset($GLOBALS['meta'][$id][$key]); }
+function add_post_meta($id, $key, $value, $unique = false) {
+    if ($unique && metadata_exists('post', $id, $key)) return false;
+    $GLOBALS['meta'][$id][$key] = $value; return true;
+}
+function update_post_meta($id, $key, $value) { $GLOBALS['meta'][$id][$key] = $value; return true; }
+function wp_slash($value) { return $value; }
+function clean_post_cache($id) {}
+$locked = false;
+function wp_check_post_lock($id) { return $GLOBALS['locked']; }
+$updates = 0;
+$fail_update = false;
+function wp_update_post($data, $error = false) {
+    if ($GLOBALS['fail_update']) return 0;
+    $GLOBALS['updates']++;
+    $GLOBALS['posts'][$data['ID']]->post_content = $data['post_content'];
+    return $data['ID'];
+}
+function is_wp_error($value) { return false; }
+function get_post_field($field, $id, $context = 'display') { return get_post($id)->$field; }
+// Minimal parser for the top-level test fixture and the generated pattern.
+function parse_blocks($content) {
+    preg_match_all('~<!-- wp:(paragraph|cover|heading)\b[^>]*-->.*?<!-- /wp:\1 -->|<!-- wp:bis/photo-slider .*? /-->~s', $content, $matches);
+    return array_map(function ($raw) {
+        preg_match('~<!-- wp:([^ ]+)~', $raw, $name);
+        return array('blockName' => strpos($name[1], '/') === false ? 'core/' . $name[1] : $name[1], 'raw' => $raw);
+    }, $matches[0]);
+}
+function serialize_blocks($blocks) { return implode('', array_column($blocks, 'raw')); }
+
 check(bis_service_needs_pnr_presentation(759, '<p>Intro</p>'), 'Presentation is enabled on the requested service');
 check(!bis_service_needs_pnr_presentation(123, ''), 'Other service with same slug is unaffected');
 check(!bis_service_needs_pnr_presentation(759, 'bis-landing-carousel'), 'Gallery inserted in editor prevents duplicate rendering');
@@ -88,4 +126,24 @@ check(strpos($custom, 'https://example.com/media/19.jpg') !== false, 'Media libr
 check(strpos($custom, 'Photo &amp; text') !== false && strpos($custom, 'Image &quot;alt&quot;') !== false, 'Slide text and alt are escaped');
 check(strpos($custom, '<script>') === false && strpos($custom, 'javascript:') === false, 'Unsafe slide content cannot inject scripts');
 check(bis_render_photo_slider(array('slides' => array())) === '', 'Unconfigured slider renders nothing');
+$original = $posts[759]->post_content;
+check(!bis_materialize_pnr_presentation(759) && $updates === 0, 'Unauthorized editors cannot migrate the article');
+$can_edit = true;
+$locked = true;
+check(!bis_materialize_pnr_presentation(759) && $updates === 0, 'Locked article is not overwritten');
+$locked = false;
+$fail_update = true;
+check(!bis_materialize_pnr_presentation(759), 'Failed migration remains retryable');
+check(bis_service_needs_pnr_presentation(759, $posts[759]->post_content), 'Public fallback remains after failed migration');
+$fail_update = false;
+check(bis_materialize_pnr_presentation(759) && $updates === 1, 'Existing service slider is saved as a real editable block');
+check(get_post_meta(759, '_bis_pnr_content_before_slider', true) === $original, 'Original article is backed up');
+check(strpos($posts[759]->post_content, '<div>Cover</div>') < strpos($posts[759]->post_content, '<!-- wp:bis/photo-slider '), 'Slider follows the existing introductory cover');
+check(strpos($posts[759]->post_content, '<!-- wp:bis/photo-slider ') < strpos($posts[759]->post_content, '<p>Details</p>'), 'Remaining article is preserved after slider');
+check(!bis_materialize_pnr_presentation(759) && $updates === 1, 'Repeated admin visits do not duplicate or overwrite the slider');
+$posts[759]->post_content = $original;
+check(!bis_service_needs_pnr_presentation(759, $original), 'Deleting the managed slider does not recreate it');
+$posts[756]->post_content = $block;
+check(bis_materialize_pnr_presentation(756) && $updates === 1, 'Already edited slider is left intact');
+check(!bis_materialize_pnr_presentation(123), 'Other services are never migrated');
 echo "Landing page and attachment checks passed\n";

@@ -107,6 +107,9 @@ function bis_hero_slider_page() {
         check_admin_referer('bis_hero_slider_nonce');
         update_option('bis_hero_slides', bis_hero_normalize_slides(wp_unslash($_POST['hero_slides'] ?? array())));
         update_option('bis_hero_show_results', !empty($_POST['hero_show_results']));
+        if (isset($_POST['hero_results']) && is_array($_POST['hero_results'])) {
+            update_option('bis_hero_results_settings', bis_normalize_hero_results(wp_unslash($_POST['hero_results'])));
+        }
         update_option('bis_hero_interval', bis_hero_interval_seconds($_POST['hero_interval'] ?? 7));
         echo '<div class="updated"><p>Настройки сохранены.</p></div>';
     }
@@ -119,6 +122,7 @@ function bis_hero_slider_page() {
             <?php wp_nonce_field('bis_hero_slider_nonce'); ?>
             <p><label>Интервал переключения слайдов, секунд <input type="number" name="hero_interval" min="3" max="60" value="<?php echo (int) bis_hero_interval_seconds(); ?>" required></label> <span class="description">От 3 до 60 секунд.</span></p>
             <p><label><input type="checkbox" name="hero_show_results" value="1" <?php checked(get_option('bis_hero_show_results', true)); ?>> Показывать слайд «Опыт, подтверждённый результатами» первым</label></p>
+            <?php bis_render_hero_results_admin_fields(); ?>
             <ul id="hero-slider-list" class="hero-slider-list">
                 <?php foreach ($slides as $index => $slide) bis_render_hero_admin_slide($slide, $index); ?>
             </ul>

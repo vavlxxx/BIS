@@ -49,7 +49,7 @@ $has_hero_slider = !empty($hero_images);
           <<?php echo $heading; ?> class="typing-title hero-screen__title"><?php echo esc_html($slide['title']); ?></<?php echo $heading; ?>>
           <?php endif; ?>
           <?php if (!empty($slide['results'])) : ?>
-            <?php get_template_part('template-parts/hero-results'); ?>
+            <?php get_template_part('template-parts/hero-results', null, array('results' => $slide['results_data'])); ?>
           <?php else : ?>
             <p class="hero-subtitle"><?php echo esc_html($slide['text']); ?></p>
           <?php endif; ?>

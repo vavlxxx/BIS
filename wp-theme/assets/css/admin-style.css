@@ -63,3 +63,14 @@
 .hero-slider-item { width: min(100%, 360px); cursor: default; }
 .hero-slider-item label { display: block; margin-top: 12px; font-weight: 600; }
 .hero-slider-item input[type="text"], .hero-slider-item textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+
+.hero-results-settings {
+    width: auto;
+    max-width: 100%;
+    padding: 16px;
+    margin: 20px 0;
+}
+.hero-results-settings__background { max-width: 280px; margin-bottom: 20px; }
+.hero-results-settings__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.hero-results-settings__grid fieldset { border: 1px solid #dcdcde; padding: 12px; min-width: 0; }
+.hero-results-settings__grid legend { font-weight: 600; }

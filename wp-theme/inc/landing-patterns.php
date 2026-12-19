@@ -61,10 +61,10 @@ function bis_register_landing_patterns() {
 }
 add_action('init', 'bis_register_landing_patterns');
 
-/** Supply the presentation on the requested existing service until it is placed in the editor. */
-function bis_service_needs_pnr_presentation($service_id, $content) {
+/** The existing automatically illustrated services, identified by their hierarchy. */
+function bis_is_pnr_presentation_service($service_id) {
     $service = get_post($service_id);
-    if (!$service || (strpos($content, 'bis-landing-carousel') !== false || has_block('bis/photo-slider', $content))) {
+    if (!$service || $service->post_type !== 'bis_service') {
         return false;
     }
     $pnr_slug = 'kompleks-puskonaladochnykh-rabot-pnr-inzhenernykh-sistem';
@@ -75,16 +75,18 @@ function bis_service_needs_pnr_presentation($service_id, $content) {
         return false;
     }
     $parent = get_post($service->post_parent);
-    return $parent && $parent->post_name === $pnr_slug;
+    return $parent && $parent->post_type === 'bis_service' && $parent->post_name === $pnr_slug;
 }
 
-/** Insert the default gallery after the introduction, preserving the stored article blocks. */
-function bis_insert_pnr_presentation($content) {
-    if (!is_singular('bis_service') || !is_main_query() || !in_the_loop()
-        || !bis_service_needs_pnr_presentation(get_the_ID(), $content)) {
-        return $content;
-    }
+function bis_service_needs_pnr_presentation($service_id, $content) {
+    return bis_is_pnr_presentation_service($service_id)
+        && !get_post_meta($service_id, '_bis_pnr_slider_editor_managed', true)
+        && strpos($content, 'bis-landing-carousel') === false
+        && !has_block('bis/photo-slider', $content);
+}
 
+/** Insert the pattern at the same top-level position used for the current public slider. */
+function bis_add_pnr_presentation_to_content($content) {
     $blocks = parse_blocks($content);
     $position = count($blocks);
     $found_intro = false;
@@ -101,4 +103,71 @@ function bis_insert_pnr_presentation($content) {
     array_splice($blocks, $position, 0, parse_blocks(bis_pnr_presentation_blocks()));
     return serialize_blocks($blocks);
 }
+
+/** Until the service is opened in the admin editor, preserve the current public presentation. */
+function bis_insert_pnr_presentation($content) {
+    if (!is_singular('bis_service') || !is_main_query() || !in_the_loop()
+        || !bis_service_needs_pnr_presentation(get_the_ID(), $content)) {
+        return $content;
+    }
+    return bis_add_pnr_presentation_to_content($content);
+}
 add_filter('the_content', 'bis_insert_pnr_presentation', 8);
+
+/** Move the virtual presentation into the actual article when an admin opens its editor. */
+function bis_materialize_pnr_presentation($service_id) {
+    if (!bis_is_pnr_presentation_service($service_id)
+        || get_post_meta($service_id, '_bis_pnr_slider_editor_managed', true)
+        || !current_user_can('manage_options') || !current_user_can('edit_post', $service_id)
+        || wp_check_post_lock($service_id)) {
+        return false;
+    }
+
+    $post = get_post($service_id);
+    $content = $post->post_content;
+    if (bis_service_needs_pnr_presentation($service_id, $content)) {
+        // Services do not currently support revisions, so keep the original article for recovery.
+        $backup_key = '_bis_pnr_content_before_slider';
+        if (!metadata_exists('post', $service_id, $backup_key)
+            && !add_post_meta($service_id, $backup_key, wp_slash($content), true)) {
+            return false;
+        }
+        // Avoid overwriting changes saved by another editor since the article was read.
+        clean_post_cache($service_id);
+        $latest = get_post($service_id);
+        if (!$latest || $latest->post_content !== $content || wp_check_post_lock($service_id)) {
+            return false;
+        }
+        // This content-only operation must retain the existing URL even if the title has changed.
+        $preserve_slug = static function ($data, $postarr) use ($service_id, $latest) {
+            if ((int) ($postarr['ID'] ?? 0) === (int) $service_id) {
+                $data['post_name'] = $latest->post_name;
+            }
+            return $data;
+        };
+        add_filter('wp_insert_post_data', $preserve_slug, 99, 2);
+        try {
+            $updated = wp_update_post(array(
+                'ID' => $service_id,
+                'post_content' => wp_slash(bis_add_pnr_presentation_to_content($content)),
+            ), true);
+        } finally {
+            remove_filter('wp_insert_post_data', $preserve_slug, 99);
+        }
+        if (is_wp_error($updated) || !$updated || !has_block('bis/photo-slider', get_post_field('post_content', $service_id, 'raw'))) {
+            return false;
+        }
+    }
+    // Existing custom blocks and migrated sliders must never be restored automatically after deletion.
+    update_post_meta($service_id, '_bis_pnr_slider_editor_managed', 1);
+    return true;
+}
+
+function bis_prepare_pnr_slider_editor() {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || ($_GET['action'] ?? '') !== 'edit'
+        || !is_scalar($_GET['post'] ?? null)) {
+        return;
+    }
+    bis_materialize_pnr_presentation(absint($_GET['post']));
+}
+add_action('load-post.php', 'bis_prepare_pnr_slider_editor');

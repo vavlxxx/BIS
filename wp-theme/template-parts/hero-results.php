@@ -1,36 +1,25 @@
+<?php $results = $args['results'] ?? bis_get_hero_results(); ?>
 <div class="hero-results">
-    <p class="hero-results__lead">Экономия после ПНР</p>
+    <p class="hero-results__lead"><?php echo esc_html($results['text']); ?></p>
     <div class="hero-results__grid">
-        <div class="hero-results__metric">
-            <strong>420 <small>руб./м² в год</small></strong>
-            <span>Экономия энергопотребления</span>
-        </div>
-        <div class="hero-results__metric">
-            <strong>−30%</strong>
-            <span>Расходы на эксплуатацию в год</span>
-        </div>
-        <div class="hero-results__metric">
-            <strong>−20%</strong>
-            <span>Сроки сдачи объекта за счёт раннего выявления дефектов монтажа</span>
-        </div>
-        <div class="hero-results__metric">
-            <strong>1,5–2 <small>раза</small></strong>
-            <span>Продление срока службы оборудования</span>
-        </div>
+        <?php for ($index = 1; $index <= 4; $index++) : ?>
+            <div class="hero-results__metric">
+                <strong><?php echo esc_html($results["metric_{$index}_value"]); ?><?php if ($results["metric_{$index}_unit"] !== '') : ?> <small><?php echo esc_html($results["metric_{$index}_unit"]); ?></small><?php endif; ?></strong>
+                <span><?php echo esc_html($results["metric_{$index}_label"]); ?></span>
+            </div>
+        <?php endfor; ?>
         <div class="hero-results__guarantee">
-            <strong>5–10%</strong>
+            <strong><?php echo esc_html($results['guarantee_value']); ?></strong>
             <div>
-                <h3>Гарантийное удержание</h3>
-                <p>Выявляем и устраняем дефекты до сдачи объекта, чтобы гарантийное удержание возвращалось в полном объёме.</p>
+                <h3><?php echo esc_html($results['guarantee_title']); ?></h3>
+                <p><?php echo esc_html($results['guarantee_description']); ?></p>
             </div>
         </div>
-        <div class="hero-results__outcome">
-            <h3>Своевременная сдача ЗОС</h3>
-            <p>Без замечаний, пени и просрочек</p>
-        </div>
-        <div class="hero-results__outcome">
-            <h3>Исполнительная документация</h3>
-            <p>Готовая к любой проверке</p>
-        </div>
+        <?php for ($index = 1; $index <= 2; $index++) : ?>
+            <div class="hero-results__outcome">
+                <h3><?php echo esc_html($results["outcome_{$index}_title"]); ?></h3>
+                <p><?php echo esc_html($results["outcome_{$index}_description"]); ?></p>
+            </div>
+        <?php endfor; ?>
     </div>
 </div>

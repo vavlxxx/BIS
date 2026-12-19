@@ -13,8 +13,8 @@ jQuery(function ($) {
         renumber();
     });
     list.on('click', '.remove-image', function () { $(this).closest('li').remove(); renumber(); });
-    list.on('click', '.choose-hero-image', function () {
-        const card = $(this).closest('li');
+    $('#hero-slider-form').on('click', '.choose-hero-image', function () {
+        const card = $(this).closest('.hero-slider-item');
         const frame = wp.media({ title: 'Фон слайда', multiple: false, library: { type: 'image' } });
         frame.on('select', function () {
             const image = frame.state().get('selection').first().toJSON();

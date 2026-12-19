@@ -37,4 +37,10 @@ check(bis_get_homepage_hero_slides() === bis_get_hero_slides(), 'Results slide c
 $options['bis_hero_show_results'] = true;
 $options['bis_hero_slides'] = array();
 check(count(bis_get_homepage_hero_slides()) === 2, 'Results slide retains the default corporate screen when no custom slides exist');
+$options['bis_hero_results_settings'] = array('title' => '<b>New results</b>', 'image' => 'https://example.com/new-background.jpg', 'metric_1_value' => '500', 'outcome_2_description' => 'New text');
+$results = bis_get_homepage_hero_slides()[0];
+check($results['title'] === 'New results' && $results['image'] === 'https://example.com/new-background.jpg', 'Hero title and background are editable');
+check($results['results_data']['metric_1_value'] === '500' && $results['results_data']['outcome_2_description'] === 'New text', 'Metrics and outcome copy are editable');
+check($results['results_data']['metric_2_value'] === bis_hero_results_defaults()['metric_2_value'], 'Unspecified values retain original content');
+check(bis_normalize_hero_results(array('image' => 'javascript:alert(1)'))['image'] === '', 'Unsafe background URL stripped');
 echo "Hero slider tests passed\n";
