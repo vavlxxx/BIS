@@ -4242,3 +4242,7 @@ body.bis-has-video-card-bottom-right .floating-estimate-wrapper {
     align-items: start;
   }
 }
+
+.bis-photo-slider__description { display: block; white-space: pre-line; }
+/* Custom photo sliders can also be added to regular pages and news. */
+.bis-photo-slider { text-align: left; }

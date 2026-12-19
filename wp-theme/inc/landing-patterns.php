@@ -6,16 +6,23 @@ function bis_pnr_gallery_blocks() {
         array('adjustment', 'Настройка инженерных систем', 'Регулируем оборудование и балансируем сеть, чтобы системы работали в соответствии с проектными параметрами.', 'Инженер настраивает приточную вентиляционную установку'),
         array('automation', 'Испытания и контроль результата', 'Проверяем работу автоматики и оборудования, фиксируем результаты испытаний и оформляем паспорта и протоколы.', 'Инженер проверяет шкаф управления инженерными системами'),
     );
-    $gallery = '<!-- wp:gallery {"linkTo":"none","imageCrop":false,"className":"bis-landing-carousel bis-pnr-slides bis-pnr-photo-slides"} -->'
-        . '<figure class="wp-block-gallery has-nested-images columns-default bis-landing-carousel bis-pnr-slides bis-pnr-photo-slides">';
+    $attributes = array('slides' => array());
     foreach ($slides as list($filename, $title, $description, $alt)) {
-        $url = get_template_directory_uri() . '/assets/img/pnr-photos/' . $filename . '.webp';
-        $gallery .= '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->'
-            . '<figure class="wp-block-image size-full"><img src="' . esc_url($url) . '" alt="' . esc_attr($alt) . '"/>'
-            . '<figcaption class="wp-element-caption"><strong>' . esc_html($title) . '</strong><br>' . esc_html($description) . '</figcaption></figure>'
-            . '<!-- /wp:image -->';
+        $attributes['slides'][] = array(
+            'id' => 0,
+            'url' => get_template_directory_uri() . '/assets/img/pnr-photos/' . $filename . '.webp',
+            'title' => $title,
+            'description' => $description,
+            'alt' => $alt,
+        );
     }
-    return $gallery . '</figure><!-- /wp:gallery -->';
+    return serialize_block(array(
+        'blockName' => 'bis/photo-slider',
+        'attrs' => $attributes,
+        'innerBlocks' => array(),
+        'innerHTML' => '',
+        'innerContent' => array(),
+    ));
 }
 
 function bis_pnr_presentation_blocks() {
@@ -57,7 +64,7 @@ add_action('init', 'bis_register_landing_patterns');
 /** Supply the presentation on the requested existing service until it is placed in the editor. */
 function bis_service_needs_pnr_presentation($service_id, $content) {
     $service = get_post($service_id);
-    if (!$service || strpos($content, 'bis-landing-carousel') !== false) {
+    if (!$service || (strpos($content, 'bis-landing-carousel') !== false || has_block('bis/photo-slider', $content))) {
         return false;
     }
     $pnr_slug = 'kompleks-puskonaladochnykh-rabot-pnr-inzhenernykh-sistem';
