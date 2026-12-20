@@ -2314,18 +2314,6 @@
   margin-bottom: 0;
 }
 
-.faq-answer a,
-.service-faq-section .faq-answer a {
-  color: var(--primary-dark);
-  text-decoration: underline;
-  transition: color 0.2s ease;
-}
-
-.faq-answer a:hover,
-.service-faq-section .faq-answer a:hover {
-  color: var(--primary);
-}
-
 .faq-answer strong,
 .faq-answer b,
 .service-faq-section .faq-answer strong,
@@ -2426,17 +2414,14 @@
   margin-top: 1.4em;
 }
 
-.service-article__content a,
-.project-content__body a {
-  color: var(--text-light);
-  text-decoration: none;
-  transition: color 0.3s ease;
+:is(.news-article__content, .project-content__body, .faq-answer, .bis-faq-detail) a:where(:not(.btn, .wp-block-button__link, .bis-callback-link, .bis-gallery-preview)) {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.service-article__content a:hover,
-.service-article__content a:focus-visible,
-.project-content__body a:hover,
-.project-content__body a:focus-visible {
+:is(.news-article__content, .project-content__body, .faq-answer, .bis-faq-detail) a:where(:not(.btn, .wp-block-button__link, .bis-callback-link, .bis-gallery-preview)):is(:hover, :focus-visible, :active) {
   color: var(--primary);
 }
 
