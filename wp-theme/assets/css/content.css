@@ -2356,10 +2356,6 @@
   font-style: italic;
 }
 
-.service-faq-section + .service-estimate-cta {
-  padding: 0 8vw 80px;
-}
-
 @media (max-width: 768px) {
   .service-faq-section {
     padding: 48px 20px 24px;
@@ -2386,10 +2382,6 @@
   .service-faq-section .faq-item.active .faq-answer {
     padding: 0 18px 18px;
   }
-
-  .service-faq-section + .service-estimate-cta {
-    padding: 0 20px 60px;
-  }
 }
 
 .service-estimate-cta {
@@ -2403,6 +2395,8 @@
 }
 
 .service-estimate-cta .btn {
+  width: 100%;
+  max-width: none;
   margin: 0;
 }
 
@@ -2549,7 +2543,7 @@
   }
 
   .service-estimate-cta {
-    padding-top: 32px;
+    padding: 32px 20px 0;
   }
 
   .service-article__lead {

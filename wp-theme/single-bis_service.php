@@ -63,6 +63,12 @@ get_header();
                 </div>
             </section>
 
+            <section class="service-estimate-cta" aria-label="Расчет сметы">
+                <div class="service-estimate-cta__container mw-1400px">
+                    <button class="btn btn-primary open-estimate-modal" type="button">Рассчитать смету и сроки</button>
+                </div>
+            </section>
+
             <?php
             $faq_items = bis_get_service_faq($service_id);
             ?>
@@ -88,12 +94,6 @@ get_header();
                     </div>
                 </section>
             <?php endif; ?>
-
-            <section class="service-estimate-cta" aria-label="Расчет сметы">
-                <div class="service-estimate-cta__container mw-1400px">
-                    <button class="btn btn-primary open-estimate-modal" type="button">Рассчитать смету и сроки</button>
-                </div>
-            </section>
 
             <?php bis_render_keywords($service_id); ?>
 
