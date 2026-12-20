@@ -14,6 +14,9 @@ function bis_styled_list_settings() {
         'rowColor' => array('label' => 'Фон пунктов', 'default' => 'light', 'options' => array(
             'light' => 'Светло-серый', 'white' => 'Белый', 'dark' => 'Тёмный',
         )),
+        'markerSize' => array('label' => 'Размер маркеров', 'default' => 'normal', 'options' => array(
+            'small' => 'Небольшой', 'normal' => 'Обычный', 'large' => 'Крупный',
+        )),
         'textSize' => array('label' => 'Размер текста', 'default' => 'normal', 'options' => array(
             'small' => 'Небольшой', 'normal' => 'Обычный', 'large' => 'Крупный',
         )),
@@ -21,6 +24,59 @@ function bis_styled_list_settings() {
             'tight' => 'Малые', 'normal' => 'Средние', 'loose' => 'Большие',
         )),
     );
+}
+
+function bis_styled_list_custom_colors() {
+    return array(
+        'markerBackground' => array('label' => 'Фон маркера', 'property' => '--list-marker-bg'),
+        'markerForeground' => array('label' => 'Цвет цифр и значков', 'property' => '--list-marker-text'),
+        'rowBackground' => array('label' => 'Фон пункта', 'property' => '--list-row-bg'),
+        'rowForeground' => array('label' => 'Цвет текста', 'property' => '--list-row-text'),
+    );
+}
+
+function bis_styled_list_palette() {
+    return array(
+        'markerColor' => array('teal' => '#167b88', 'accent' => '#70c6d4', 'dark' => '#0d1118', 'neutral' => '#f5f7f8'),
+        'rowColor' => array('light' => '#f5f7f8', 'white' => '#ffffff', 'dark' => '#0d1118'),
+        'dark' => '#0d1118',
+        'text' => '#111827',
+        'light' => '#ffffff',
+    );
+}
+
+function bis_styled_list_valid_color($value) {
+    return is_string($value) && preg_match('/^#[0-9a-f]{6}$/iD', $value) ? strtolower($value) : '';
+}
+
+function bis_styled_list_contrast_color($color) {
+    $channels = array_map(function ($offset) use ($color) {
+        $channel = hexdec(substr($color, $offset, 2)) / 255;
+        return $channel <= 0.04045 ? $channel / 12.92 : pow(($channel + 0.055) / 1.055, 2.4);
+    }, array(1, 3, 5));
+    $luminance = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+    $palette = bis_styled_list_palette();
+    return $luminance > 0.19 ? $palette['dark'] : $palette['light'];
+}
+
+function bis_styled_list_color_style($attributes) {
+    $colors = array();
+    foreach (bis_styled_list_custom_colors() as $key => $definition) {
+        $color = bis_styled_list_valid_color($attributes[$key] ?? '');
+        if ($color !== '') {
+            $colors[$definition['property']] = $color;
+        }
+    }
+    foreach (array('--list-marker-bg' => '--list-marker-text', '--list-row-bg' => '--list-row-text') as $background => $foreground) {
+        if (isset($colors[$background]) && !isset($colors[$foreground])) {
+            $colors[$foreground] = bis_styled_list_contrast_color($colors[$background]);
+        }
+    }
+    $declarations = array();
+    foreach ($colors as $property => $color) {
+        $declarations[] = $property . ':' . $color;
+    }
+    return implode(';', $declarations);
 }
 
 function bis_register_styled_list_block() {
@@ -39,8 +95,13 @@ function bis_register_styled_list_block() {
     foreach ($settings as $key => $setting) {
         $attributes[$key] = array('type' => 'string', 'default' => $setting['default']);
     }
+    $custom_colors = bis_styled_list_custom_colors();
+    foreach ($custom_colors as $key => $definition) {
+        $attributes[$key] = array('type' => 'string', 'default' => '');
+    }
     wp_localize_script('bis-styled-list-editor', 'bisStyledListConfig', array(
         'settings' => $settings, 'attributes' => $attributes,
+        'customColors' => $custom_colors, 'palette' => bis_styled_list_palette(),
     ));
     register_block_type('bis/styled-list', array(
         'api_version' => 3,
@@ -77,7 +138,12 @@ function bis_render_styled_list($attributes) {
     }
     $symbols = array('check' => '✓', 'arrow' => '→', 'dot' => '•');
     $tag = $settings['marker'] === 'number' ? 'ol' : 'ul';
-    $wrapper = get_block_wrapper_attributes(array('class' => implode(' ', $classes), 'role' => 'list'));
+    $wrapper_attributes = array('class' => implode(' ', $classes), 'role' => 'list');
+    $color_style = bis_styled_list_color_style($attributes);
+    if ($color_style !== '') {
+        $wrapper_attributes['style'] = $color_style;
+    }
+    $wrapper = get_block_wrapper_attributes($wrapper_attributes);
     $html = '<' . $tag . ' ' . $wrapper . '>';
     foreach ($items as $index => $item) {
         $marker = $settings['marker'] === 'number' ? (string) ($index + 1) : $symbols[$settings['marker']];

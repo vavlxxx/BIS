@@ -8,7 +8,11 @@ function wp_localize_script($handle, $name, $data) { $GLOBALS['editor_config'] =
 function register_block_type($name, $args) { $GLOBALS['registered_block'] = array($name, $args); }
 function sanitize_textarea_field($value) { return strip_tags($value); }
 function esc_html($value) { return htmlspecialchars($value, ENT_QUOTES); }
-function get_block_wrapper_attributes($attrs) { return 'class="' . esc_html($attrs['class']) . '" role="' . esc_html($attrs['role']) . '"'; }
+function get_block_wrapper_attributes($attrs) {
+    $html = array();
+    foreach ($attrs as $name => $value) $html[] = $name . '="' . esc_html($value) . '"';
+    return implode(' ', $html);
+}
 function check($condition, $message) { if (!$condition) throw new RuntimeException($message); }
 require __DIR__ . '/../wp-theme/inc/styled-list.php';
 bis_register_styled_list_block();
@@ -18,7 +22,7 @@ if (($argv[1] ?? '') === '--config') {
 }
 check($registered_block[0] === 'bis/styled-list', 'Styled list registered for the editor');
 check($registered_block[1]['style'] === 'bis-styled-list', 'Frontend style registered with block');
-check(count($editor_config['settings']) === 6, 'All appearance controls supplied to the editor');
+check(count($editor_config['settings']) === 7, 'All appearance controls supplied to the editor');
 $html = bis_render_styled_list(array('items' => array('Первый пункт', '', '0', 'Третий пункт')));
 check(strpos($html, '<ol ') === 0 && substr_count($html, '<li ') === 3, 'Default list is ordered and blank items are omitted');
 check(strpos($html, 'aria-hidden="true">3</span>') !== false, 'Numbering follows visible items');
@@ -32,4 +36,10 @@ check(strpos($custom, 'A &amp; B') !== false && strpos($custom, '<script>') === 
 $invalid = bis_render_styled_list(array('marker' => '" onmouseover="alert(1)', 'layout' => array(), 'items' => array('Item', null, array('bad'))));
 check(strpos($invalid, 'onmouseover') === false && strpos($invalid, 'bis-styled-list--marker-number') !== false, 'Invalid styles fall back to trusted settings');
 check(bis_render_styled_list(array('items' => array('', '  '))) === '', 'Empty list produces no markup');
+$colored = bis_render_styled_list(array('items' => array('Item'), 'markerBackground' => '#ffffff', 'rowBackground' => '#102030', 'rowForeground' => '#abcDEF', 'markerSize' => 'large'));
+check(strpos($colored, '--list-marker-bg:#ffffff') !== false && strpos($colored, '--list-marker-text:#0d1118') !== false, 'Custom background has readable default text');
+check(strpos($colored, '--list-row-bg:#102030') !== false && strpos($colored, '--list-row-text:#abcdef') !== false, 'Custom row and text colors render safely');
+check(strpos($colored, 'bis-styled-list--markerSize-large') !== false, 'Marker size rendered');
+check(bis_styled_list_color_style(array('markerBackground' => '#123456;position:fixed', 'rowForeground' => 'url(evil)')) === '', 'Invalid inline CSS is rejected');
+check(bis_styled_list_color_style(array()) === '', 'Previously saved lists retain their appearance');
 echo "Styled list checks passed\n";

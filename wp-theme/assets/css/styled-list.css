@@ -5,6 +5,9 @@
     --list-row-text: var(--text);
     --list-gap: clamp(12px, 2vw, 24px);
     --list-text-size: var(--font-size-body);
+    --list-marker-width: clamp(56px, 8vw, 96px);
+    --list-compact-marker-width: clamp(40px, 5vw, 52px);
+    --list-marker-size: var(--font-size-h4);
 }
 .bis-styled-list[role="list"] {
     display: grid;
@@ -16,7 +19,7 @@
 }
 .bis-styled-list > .bis-styled-list__item {
     display: grid;
-    grid-template-columns: clamp(56px, 8vw, 96px) minmax(0, 1fr);
+    grid-template-columns: var(--list-marker-width) minmax(0, 1fr);
     min-height: 68px;
     margin: 0;
     background: var(--list-row-bg);
@@ -29,7 +32,7 @@
     text-align: center;
     color: var(--list-marker-text);
     background: var(--list-marker-bg);
-    font-size: var(--font-size-h4);
+    font-size: var(--list-marker-size);
     font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
@@ -49,13 +52,15 @@
 .bis-styled-list--markerColor-neutral { --list-marker-bg: var(--bg-alt); --list-marker-text: var(--text); }
 .bis-styled-list--rowColor-white { --list-row-bg: var(--bg); }
 .bis-styled-list--rowColor-dark { --list-row-bg: var(--dark); --list-row-text: var(--bg); }
+.bis-styled-list--markerSize-small { --list-marker-width: clamp(40px, 6vw, 64px); --list-compact-marker-width: clamp(32px, 4vw, 40px); --list-marker-size: var(--font-size-h5); }
+.bis-styled-list--markerSize-large { --list-marker-width: clamp(64px, 10vw, 124px); --list-compact-marker-width: clamp(48px, 7vw, 68px); --list-marker-size: var(--font-size-h3); }
 .bis-styled-list--textSize-small { --list-text-size: var(--font-size-small); }
 .bis-styled-list--textSize-large { --list-text-size: var(--font-size-h5); }
 .bis-styled-list--spacing-tight { --list-gap: 8px; }
 .bis-styled-list--spacing-loose { --list-gap: clamp(24px, 3vw, 36px); }
 .bis-styled-list--layout-outline > .bis-styled-list__item { border: 1px solid var(--border); }
 .bis-styled-list--layout-compact > .bis-styled-list__item {
-    grid-template-columns: clamp(40px, 5vw, 52px) minmax(0, 1fr);
+    grid-template-columns: var(--list-compact-marker-width) minmax(0, 1fr);
     min-height: 48px;
     align-items: center;
     gap: 12px;

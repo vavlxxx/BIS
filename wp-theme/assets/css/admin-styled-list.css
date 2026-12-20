@@ -8,6 +8,7 @@
     --border: #e2e8f0;
     --font-size-body: 16px;
     --font-size-small: 14px;
+    --font-size-h3: 28px;
     --font-size-h4: 24px;
     --font-size-h5: 20px;
     --font-weight-bold: 700;
@@ -27,3 +28,22 @@
 .bis-styled-list-editor__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .bis-styled-list-editor__actions .components-button { color: inherit; }
 .bis-styled-list-editor__add { margin-top: 12px; }
+
+.bis-styled-list-editor .bis-styled-list { font-family: Inter, Arial, sans-serif; }
+.bis-styled-list-editor__settings {
+    margin: 0 0 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.bis-styled-list-editor__settings > summary { padding: 10px 14px; cursor: pointer; color: var(--primary-dark); font-weight: 600; }
+.bis-styled-list-editor__settings-body { padding: 12px 14px; border-top: 1px solid var(--border); }
+.bis-styled-list-editor__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0 12px; }
+.bis-styled-list-editor__color-heading { font-weight: 600; margin: 12px 0 8px; }
+.bis-styled-list-editor__colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 10px; margin-bottom: 12px; }
+.bis-styled-list-editor__color { min-width: 0; border: 1px solid #dcdcde; padding: 8px; }
+.bis-styled-list-editor__color label { display: grid; gap: 6px; font-size: 12px; }
+.bis-styled-list-editor__color-value { display: flex; align-items: center; gap: 8px; }
+.bis-styled-list-editor__color input[type="color"] { cursor: pointer; width: 36px; min-width: 36px; height: 30px; padding: 2px; }
+.bis-styled-list-editor__color .components-button { padding-inline: 0; min-height: 24px; }
