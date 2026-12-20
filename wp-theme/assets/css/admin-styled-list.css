@@ -1,0 +1,29 @@
+.bis-styled-list-editor {
+    --primary: #70c6d4;
+    --primary-dark: #167b88;
+    --dark: #0d1118;
+    --text: #111827;
+    --bg: #ffffff;
+    --bg-alt: #f5f7f8;
+    --border: #e2e8f0;
+    --font-size-body: 16px;
+    --font-size-small: 14px;
+    --font-size-h4: 24px;
+    --font-size-h5: 20px;
+    --font-weight-bold: 700;
+}
+.bis-styled-list-editor .bis-styled-list-editor__input {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    min-height: 1.6em;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    width: 100%;
+    resize: none;
+}
+.bis-styled-list-editor__input::placeholder { color: currentColor; opacity: 0.65; }
+.bis-styled-list-editor__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.bis-styled-list-editor__actions .components-button { color: inherit; }
+.bis-styled-list-editor__add { margin-top: 12px; }

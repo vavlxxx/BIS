@@ -60,6 +60,11 @@ jobs:
           php tests/landing-pages.php
           node --test tests/photo-slider.test.js
 
+      - name: Test editable styled lists
+        run: |
+          php tests/styled-list.php
+          node --test tests/styled-list.test.js
+
       - name: Test object carousel content and images
         run: php tests/object-carousel.php
 

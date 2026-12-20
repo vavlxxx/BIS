@@ -12,6 +12,7 @@ require_once get_template_directory() . '/inc/admin-tools.php';
 require_once get_template_directory() . '/inc/request-handlers.php';
 require_once get_template_directory() . '/inc/media.php';
 require_once get_template_directory() . '/inc/photo-slider.php';
+require_once get_template_directory() . '/inc/styled-list.php';
 require_once get_template_directory() . '/inc/landing-patterns.php';
 require_once get_template_directory() . '/inc/content-models.php';
 require_once get_template_directory() . '/inc/service-tag-import.php';

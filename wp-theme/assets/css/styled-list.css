@@ -1,0 +1,69 @@
+.bis-styled-list {
+    --list-marker-bg: var(--primary-dark);
+    --list-marker-text: var(--bg);
+    --list-row-bg: var(--bg-alt);
+    --list-row-text: var(--text);
+    --list-gap: clamp(12px, 2vw, 24px);
+    --list-text-size: var(--font-size-body);
+}
+.bis-styled-list[role="list"] {
+    display: grid;
+    gap: var(--list-gap);
+    list-style: none;
+    padding: 0;
+    margin-inline: 0;
+    max-width: 100%;
+}
+.bis-styled-list > .bis-styled-list__item {
+    display: grid;
+    grid-template-columns: clamp(56px, 8vw, 96px) minmax(0, 1fr);
+    min-height: 68px;
+    margin: 0;
+    background: var(--list-row-bg);
+    color: var(--list-row-text);
+}
+.bis-styled-list__marker {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    text-align: center;
+    color: var(--list-marker-text);
+    background: var(--list-marker-bg);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.bis-styled-list__text {
+    align-self: center;
+    min-width: 0;
+    padding: 16px clamp(14px, 2.4vw, 28px);
+    font-size: var(--list-text-size);
+    line-height: 1.55;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+.bis-styled-list--markerColor-accent { --list-marker-bg: var(--primary); --list-marker-text: var(--dark); }
+.bis-styled-list--markerColor-dark { --list-marker-bg: var(--dark); }
+.bis-styled-list--markerColor-neutral { --list-marker-bg: var(--bg-alt); --list-marker-text: var(--text); }
+.bis-styled-list--rowColor-white { --list-row-bg: var(--bg); }
+.bis-styled-list--rowColor-dark { --list-row-bg: var(--dark); --list-row-text: var(--bg); }
+.bis-styled-list--textSize-small { --list-text-size: var(--font-size-small); }
+.bis-styled-list--textSize-large { --list-text-size: var(--font-size-h5); }
+.bis-styled-list--spacing-tight { --list-gap: 8px; }
+.bis-styled-list--spacing-loose { --list-gap: clamp(24px, 3vw, 36px); }
+.bis-styled-list--layout-outline > .bis-styled-list__item { border: 1px solid var(--border); }
+.bis-styled-list--layout-compact > .bis-styled-list__item {
+    grid-template-columns: clamp(40px, 5vw, 52px) minmax(0, 1fr);
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+}
+.bis-styled-list--layout-compact .bis-styled-list__marker { aspect-ratio: 1; }
+.bis-styled-list--layout-compact .bis-styled-list__text { padding: 6px 0; }
+@media (max-width: 600px) {
+    .bis-styled-list > .bis-styled-list__item { min-height: 56px; }
+    .bis-styled-list__text { padding: 12px 14px; }
+}
