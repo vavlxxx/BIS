@@ -9,7 +9,7 @@ function bis_styled_list_settings() {
             'bars' => 'Цветные полосы', 'outline' => 'С рамкой', 'compact' => 'Компактное',
         )),
         'markerColor' => array('label' => 'Цвет маркеров', 'default' => 'teal', 'options' => array(
-            'teal' => 'Бирюзовый', 'accent' => 'Светло-бирюзовый', 'dark' => 'Тёмный', 'neutral' => 'Светло-серый',
+            'teal' => 'Бирюзовый', 'accent' => 'Фирменный (акцент)', 'dark' => 'Тёмный', 'neutral' => 'Светло-серый',
         )),
         'rowColor' => array('label' => 'Фон пунктов', 'default' => 'light', 'options' => array(
             'light' => 'Светло-серый', 'white' => 'Белый', 'dark' => 'Тёмный',
@@ -37,7 +37,7 @@ function bis_styled_list_custom_colors() {
 
 function bis_styled_list_palette() {
     return array(
-        'markerColor' => array('teal' => '#167b88', 'accent' => '#70c6d4', 'dark' => '#0d1118', 'neutral' => '#f5f7f8'),
+        'markerColor' => array('teal' => '#167b88', 'accent' => '#167b88', 'dark' => '#0d1118', 'neutral' => '#f5f7f8'),
         'rowColor' => array('light' => '#f5f7f8', 'white' => '#ffffff', 'dark' => '#0d1118'),
         'dark' => '#0d1118',
         'text' => '#111827',

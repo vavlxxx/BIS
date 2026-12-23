@@ -171,7 +171,7 @@
   outline: none;
   border-color: var(--primary);
   background: white;
-  box-shadow: 0 0 0 3px rgba(112, 198, 212, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
 }
 
 .select-wrapper {
@@ -281,7 +281,7 @@ body.single-bis_news {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(112, 198, 212, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
   color: var(--primary-dark);
   border-radius: 999px;
   font-size: 13px;
@@ -469,7 +469,7 @@ body.post-type-archive-bis_news {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(112, 198, 212, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
   color: var(--primary-dark);
   border-radius: 999px;
   font-size: 13px;
@@ -874,7 +874,7 @@ body.post-type-archive-bis_news {
   outline: none;
   border-color: var(--primary);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(112, 198, 212, 0.16);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
 }
 
 .news-filter__submit {
@@ -900,7 +900,7 @@ body.post-type-archive-bis_news {
 .news-filter__reset:focus-visible {
   border-color: var(--primary);
   color: var(--dark);
-  background: rgba(112, 198, 212, 0.08);
+  background: rgba(var(--primary-rgb), 0.08);
   outline: none;
 }
 

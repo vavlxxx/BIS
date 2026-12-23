@@ -47,7 +47,7 @@
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
-.bis-styled-list--markerColor-accent { --list-marker-bg: var(--primary); --list-marker-text: var(--dark); }
+.bis-styled-list--markerColor-accent { --list-marker-bg: var(--primary); }
 .bis-styled-list--markerColor-dark { --list-marker-bg: var(--dark); }
 .bis-styled-list--markerColor-neutral { --list-marker-bg: var(--bg-alt); --list-marker-text: var(--text); }
 .bis-styled-list--rowColor-white { --list-row-bg: var(--bg); }

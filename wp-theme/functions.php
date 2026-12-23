@@ -40,6 +40,9 @@ function bis_theme_scripts() {
     if (is_user_logged_in()) {
         $css_files['bis-calculators'] = 'assets/css/calculators.css';
     }
+    if (is_singular(array('bis_service', 'popular_page'))) {
+        $css_files['bis-service-content'] = 'assets/css/service-content.css';
+    }
 
     $style_deps = array();
     foreach ($css_files as $handle => $file) {
@@ -108,6 +111,31 @@ function bis_theme_scripts() {
     }
 }
 add_action('wp_enqueue_scripts', 'bis_theme_scripts');
+
+function bis_service_editor_styles() {
+    if (!is_admin()) {
+        return;
+    }
+
+    $screen = get_current_screen();
+    if (!$screen || !in_array($screen->post_type, array('bis_service', 'popular_page'), true) || !$screen->is_block_editor()) {
+        return;
+    }
+
+    wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null);
+    wp_enqueue_style('bis-service-content', get_template_directory_uri() . '/assets/css/service-content.css', array('google-fonts'), bis_get_asset_version('assets/css/service-content.css'));
+}
+add_action('enqueue_block_assets', 'bis_service_editor_styles');
+
+function bis_service_editor_cover() {
+    $screen = get_current_screen();
+    if (!$screen || !in_array($screen->post_type, array('bis_service', 'popular_page'), true)) {
+        return;
+    }
+
+    wp_enqueue_script('bis-service-editor-cover', get_template_directory_uri() . '/assets/js/admin-service-cover.js', array('wp-blocks', 'wp-dom-ready'), bis_get_asset_version('assets/js/admin-service-cover.js'), true);
+}
+add_action('enqueue_block_editor_assets', 'bis_service_editor_cover');
 
 function bis_get_runtime_setting($key, $default = '') {
     $env_value = getenv($key);

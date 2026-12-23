@@ -485,14 +485,14 @@
 
 .bis-faq-item.ui-sortable-helper {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  border-color: #70C6D4;
+  border-color: #167b88;
   background: #ffffff;
 }
 
 .bis-faq-item.ui-sortable-placeholder {
   visibility: visible !important;
   background: #f0fdfa;
-  border: 2px dashed #70C6D4;
+  border: 2px dashed #167b88;
   height: 80px;
 }
 
@@ -838,7 +838,7 @@
 .bis-child-tag.ui-sortable-placeholder {
   visibility: visible !important;
   background: #f0fdfa !important;
-  border: 2px dashed #70C6D4 !important;
+  border: 2px dashed #167b88 !important;
   height: 38px;
 }
 

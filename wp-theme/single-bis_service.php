@@ -8,6 +8,7 @@ get_header();
             <?php
             $service_id = get_the_ID();
             $cover = bis_get_service_banner_image_url($service_id);
+            $banner_subtitle = trim((string) get_post_meta($service_id, 'bis_service_banner_subtitle', true));
             $description = bis_get_service_description($service_id);
             $content = trim((string) get_post_field('post_content', $service_id));
             $parent_service = null;
@@ -18,7 +19,7 @@ get_header();
             $service_tags = get_the_terms($service_id, 'bis_service_tag');
             ?>
 
-            <section class="news-hero news-hero--single">
+            <section class="news-hero news-hero--single service-hero<?php echo $cover ? ' service-hero--with-image' : ''; ?>">
                 <?php if ($cover) : ?>
                     <div class="news-hero__media">
                         <img src="<?php echo esc_url($cover); ?>" alt="<?php the_title_attribute(); ?>" decoding="async">
@@ -26,6 +27,9 @@ get_header();
                 <?php endif; ?>
                 <div class="news-hero__overlay">
                     <h1 class="news-hero__title"><?php the_title(); ?></h1>
+                    <?php if ($banner_subtitle !== '') : ?>
+                        <p class="news-hero__text"><?php echo nl2br(esc_html($banner_subtitle)); ?></p>
+                    <?php endif; ?>
                 </div>
             </section>
 

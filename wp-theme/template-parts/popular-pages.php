@@ -17,7 +17,7 @@ if (empty($groups)) {
         <section class="popular-services-section" id="popular-services">
             <div class="popular-services__container mw-1400px">
                 <div class="popular-services__empty-admin" style="border: 2px dashed var(--border); padding: 36px 24px; text-align: center; background: var(--bg-alt);">
-                    <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(112, 198, 212, 0.15); color: var(--primary-dark); margin-bottom: 12px;">
+                    <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(var(--primary-rgb), 0.15); color: var(--primary-dark); margin-bottom: 12px;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                     </div>
                     <h3 style="font-size: 18px; font-weight: 700; color: var(--dark); margin: 0 0 8px 0;">Блок «Популярные услуги»</h3>

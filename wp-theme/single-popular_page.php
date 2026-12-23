@@ -14,7 +14,8 @@ $category_link = (!empty($terms) && !is_wp_error($terms)) ? get_term_link($terms
 <main class="popular-single-page">
     <?php if (have_posts()) : ?>
         <?php while (have_posts()) : the_post(); ?>
-            <section class="news-hero news-hero--single">
+            <?php $banner_subtitle = trim((string) get_post_meta(get_the_ID(), 'bis_service_banner_subtitle', true)); ?>
+            <section class="news-hero news-hero--single service-hero<?php echo has_post_thumbnail() ? ' service-hero--with-image' : ''; ?>">
                 <?php if (has_post_thumbnail()) : ?>
                     <div class="news-hero__media">
                         <?php the_post_thumbnail('full'); ?>
@@ -22,6 +23,9 @@ $category_link = (!empty($terms) && !is_wp_error($terms)) ? get_term_link($terms
                 <?php endif; ?>
                 <div class="news-hero__overlay">
                     <h1 class="news-hero__title bis-condensed"><?php the_title(); ?></h1>
+                    <?php if ($banner_subtitle !== '') : ?>
+                        <p class="news-hero__text"><?php echo nl2br(esc_html($banner_subtitle)); ?></p>
+                    <?php endif; ?>
                 </div>
             </section>
 

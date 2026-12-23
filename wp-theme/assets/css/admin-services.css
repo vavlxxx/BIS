@@ -63,8 +63,8 @@
 }
 
 .bis-service-order-input-wrap:focus-within {
-    border-color: #70C6D4;
-    box-shadow: 0 0 0 1px #70C6D4;
+    border-color: #167b88;
+    box-shadow: 0 0 0 1px #167b88;
 }
 
 .bis-service-order-btns {
@@ -125,13 +125,13 @@
 #the-list tr.ui-sortable-helper {
     background: #f0fdfa !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    border-top: 1px solid #70C6D4 !important;
-    border-bottom: 1px solid #70C6D4 !important;
+    border-top: 1px solid #167b88 !important;
+    border-bottom: 1px solid #167b88 !important;
 }
 
 #the-list tr.ui-sortable-placeholder {
     visibility: visible !important;
     background: #e6fffa !important;
-    border: 2px dashed #70C6D4 !important;
+    border: 2px dashed #167b88 !important;
     height: 45px;
 }

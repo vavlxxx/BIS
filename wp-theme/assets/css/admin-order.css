@@ -1,6 +1,6 @@
 /* ==========================================================================
    BIS Admin Drag-and-Drop Ordering Styles (Popular Services & Catalog Services)
-   Strictly adheres to BIS Design System: Inter, #70C6D4, #167b88, #0f172a, 0 border-radius.
+   Strictly adheres to BIS Design System: Inter, #167b88, #0f172a, 0 border-radius.
    ========================================================================== */
 
 .bis-order-wrap {
@@ -112,7 +112,7 @@
 }
 
 .bis-order-badge--primary {
-    background: rgba(112, 198, 212, 0.2);
+    background: rgba(22, 123, 136, 0.2);
     color: #167b88;
 }
 
@@ -158,14 +158,14 @@
 }
 
 .bis-order-row.is-selected {
-    border-color: #70C6D4;
+    border-color: #167b88;
     background: #f0fdfa;
 }
 
 .bis-order-row.bis-row-dragging {
     opacity: 0.45;
     background: #e0f2fe !important;
-    border: 2px dashed #70C6D4 !important;
+    border: 2px dashed #167b88 !important;
 }
 
 /* Drag Handle */
@@ -315,9 +315,9 @@
 }
 
 .bis-order-select:focus {
-    border-color: #70C6D4;
+    border-color: #167b88;
     outline: none;
-    box-shadow: 0 0 0 1px #70C6D4;
+    box-shadow: 0 0 0 1px #167b88;
 }
 
 /* Tabs */
@@ -353,8 +353,8 @@
 .bis-order-tab-btn.is-active {
     color: #0f172a;
     background: #ffffff;
-    border-color: #70C6D4 #70C6D4 #ffffff #70C6D4;
-    border-top: 3px solid #70C6D4;
+    border-color: #167b88 #167b88 #ffffff #167b88;
+    border-top: 3px solid #167b88;
     margin-bottom: -2px;
 }
 

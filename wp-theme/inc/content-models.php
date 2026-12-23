@@ -220,21 +220,28 @@ function bis_force_latin_slug_on_save($data, $postarr) {
         return $data;
     }
 
-    $title = isset($data['post_title']) ? trim((string) $data['post_title']) : '';
-    if ($title === '') {
-        return $data;
-    }
-
     $post_id = !empty($postarr['ID']) ? (int) $postarr['ID'] : 0;
     $post_parent = isset($data['post_parent']) ? (int) $data['post_parent'] : 0;
 
-    $data['post_name'] = bis_build_forced_latin_slug(
-        $data['post_type'],
-        $title,
-        $post_id,
-        $data['post_status'],
-        $post_parent
-    );
+    // WordPress passes the requested (or previously saved) slug in $postarr.
+    // Only derive the slug from the title when an address has not been supplied yet.
+    $slug = trim((string) ($postarr['post_name'] ?? ($post_id ? ($data['post_name'] ?? '') : '')));
+    $title = trim((string) ($data['post_title'] ?? ''));
+    if ($slug === '' && $title === '') {
+        return $data;
+    }
+
+    if (preg_match('/^[a-z0-9_-]+$/iD', $slug)) {
+        $data['post_name'] = wp_unique_post_slug(sanitize_title($slug), $post_id, $data['post_status'], $data['post_type'], $post_parent);
+    } else {
+        $data['post_name'] = bis_build_forced_latin_slug(
+            $data['post_type'],
+            $slug !== '' ? rawurldecode($slug) : $title,
+            $post_id,
+            $data['post_status'],
+            $post_parent
+        );
+    }
 
     return $data;
 }
@@ -304,9 +311,13 @@ function bis_migrate_existing_latin_slugs() {
                 continue;
             }
 
+            if (preg_match('/^[a-z0-9_-]+$/D', $post->post_name)) {
+                continue;
+            }
+
             $new_slug = bis_build_forced_latin_slug(
                 $post->post_type,
-                $post->post_title,
+                $post->post_name !== '' ? rawurldecode($post->post_name) : $post->post_title,
                 $post->ID,
                 $post->post_status,
                 $post->post_parent
@@ -634,7 +645,7 @@ function bis_register_services_cpt() {
         'rewrite'      => array('slug' => 'services', 'with_front' => false, 'hierarchical' => true),
         'menu_icon'    => 'dashicons-admin-tools',
         'show_in_rest' => true,
-        'supports'     => array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'),
+        'supports'     => array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields'),
     ));
 }
 add_action('init', 'bis_register_services_cpt');

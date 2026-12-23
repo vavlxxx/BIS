@@ -145,7 +145,7 @@ class BIS_Popular_Pages_CPT
             'has_archive'         => false,
             'menu_icon'           => 'dashicons-admin-links',
             'menu_position'       => 22,
-            'supports'            => array('title', 'editor', 'thumbnail', 'page-attributes'),
+            'supports'            => array('title', 'editor', 'thumbnail', 'page-attributes', 'custom-fields'),
             'taxonomies'          => array('popular_category', 'popular_tag'),
             'show_in_rest'        => true,
             'query_var'           => 'popular_page',
@@ -168,6 +168,16 @@ class BIS_Popular_Pages_CPT
             'type'              => 'boolean',
             'show_in_rest'      => true,
             'sanitize_callback' => 'rest_sanitize_boolean',
+            'auth_callback'     => function () {
+                return current_user_can('edit_posts');
+            },
+        ));
+
+        register_post_meta('popular_page', 'bis_service_banner_subtitle', array(
+            'single'            => true,
+            'type'              => 'string',
+            'show_in_rest'      => true,
+            'sanitize_callback' => 'sanitize_textarea_field',
             'auth_callback'     => function () {
                 return current_user_can('edit_posts');
             },
@@ -503,6 +513,7 @@ class BIS_Popular_Pages_CPT
             $url = get_post_meta($post->ID, 'ecg_popular_page_url', true);
         }
         $target_blank = (bool) get_post_meta($post->ID, 'bis_popular_page_target_blank', true);
+        $banner_subtitle = get_post_meta($post->ID, 'bis_service_banner_subtitle', true);
         if (!$target_blank) {
             $target_blank = (bool) get_post_meta($post->ID, 'ecg_popular_page_target_blank', true);
         }
@@ -539,6 +550,11 @@ class BIS_Popular_Pages_CPT
                     Открывать ссылку в новой вкладке (<code>target="_blank"</code>)
                 </label>
             </p>
+
+            <p style="margin-top: 14px;">
+                <label for="bis_service_banner_subtitle" style="font-weight: 600; display: block; margin-bottom: 4px;">Подзаголовок баннера</label>
+                <textarea id="bis_service_banner_subtitle" name="bis_service_banner_subtitle" rows="3" class="widefat" placeholder="Текст под заголовком на посадочной странице"><?php echo esc_textarea($banner_subtitle); ?></textarea>
+            </p>
         </div>
         <?php
     }
@@ -564,6 +580,9 @@ class BIS_Popular_Pages_CPT
 
         $target_blank = !empty($_POST['bis_popular_page_target_blank']) ? 1 : 0;
         update_post_meta($post_id, 'bis_popular_page_target_blank', $target_blank);
+        if (isset($_POST['bis_service_banner_subtitle'])) {
+            update_post_meta($post_id, 'bis_service_banner_subtitle', sanitize_textarea_field(wp_unslash($_POST['bis_service_banner_subtitle'])));
+        }
     }
 
     /**

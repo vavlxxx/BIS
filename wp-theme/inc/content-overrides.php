@@ -38,7 +38,7 @@ function bis_override_post_type_args($args, $post_type) {
         $args['hierarchical'] = true;
         $args['rewrite'] = isset($args['rewrite']) && is_array($args['rewrite']) ? $args['rewrite'] : array('slug' => 'services', 'with_front' => false);
         $args['rewrite']['hierarchical'] = true;
-        $args['supports'] = array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes');
+        $args['supports'] = array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields');
     }
 
     return $args;
@@ -111,6 +111,14 @@ function bis_register_override_meta() {
     ));
 
     register_post_meta('bis_service', 'bis_service_description', array(
+        'single'            => true,
+        'type'              => 'string',
+        'show_in_rest'      => true,
+        'sanitize_callback' => 'sanitize_textarea_field',
+        'auth_callback'     => $post_auth,
+    ));
+
+    register_post_meta('bis_service', 'bis_service_banner_subtitle', array(
         'single'            => true,
         'type'              => 'string',
         'show_in_rest'      => true,
@@ -281,6 +289,7 @@ function bis_render_service_metabox_override($post) {
     wp_nonce_field('bis_service_override_nonce', 'bis_service_override_nonce_field');
 
     $description = get_post_meta($post->ID, 'bis_service_description', true);
+    $banner_subtitle = get_post_meta($post->ID, 'bis_service_banner_subtitle', true);
     $preview_image = get_post_meta($post->ID, 'bis_service_preview_image', true);
     $banner_image = get_post_meta($post->ID, 'bis_service_banner_image', true);
     $show_in_catalog = get_post_meta($post->ID, 'bis_service_show_in_catalog', true);
@@ -337,6 +346,11 @@ function bis_render_service_metabox_override($post) {
         <div class="bis-field">
             <label for="bis_service_description">Описание</label>
             <textarea id="bis_service_description" name="bis_service_description" rows="4" placeholder="Краткое описание услуги" data-meta-field="bis_service_description"><?php echo esc_textarea($description); ?></textarea>
+        </div>
+
+        <div class="bis-field">
+            <label for="bis_service_banner_subtitle">Подзаголовок баннера</label>
+            <textarea id="bis_service_banner_subtitle" name="bis_service_banner_subtitle" rows="3" placeholder="Текст под заголовком на странице услуги" data-meta-field="bis_service_banner_subtitle"><?php echo esc_textarea($banner_subtitle); ?></textarea>
         </div>
 
         <div class="bis-project-toggle">
@@ -763,6 +777,9 @@ function bis_save_service_override($post_id) {
     update_post_meta($post_id, 'bis_service_preview_image', $preview_image);
     update_post_meta($post_id, 'bis_service_banner_image', $banner_image);
     update_post_meta($post_id, 'bis_service_description', $description);
+    if (isset($_POST['bis_service_banner_subtitle'])) {
+        update_post_meta($post_id, 'bis_service_banner_subtitle', sanitize_textarea_field(wp_unslash($_POST['bis_service_banner_subtitle'])));
+    }
     update_post_meta($post_id, 'bis_service_show_in_catalog', $show_in_catalog);
 }
 add_action('save_post', 'bis_save_service_override', 20);

@@ -112,7 +112,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--primary-dark);
-  background: rgba(112, 198, 212, 0.15);
+  background: rgba(var(--primary-rgb), 0.15);
   padding: 4px 12px;
   border-radius: 0;
 }
@@ -200,7 +200,7 @@
   margin-left: -20px;
   margin-top: 6px;
   padding: 10px 14px;
-  background: rgba(112, 198, 212, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
   border-left: 3px solid var(--primary);
 }
 
@@ -402,7 +402,7 @@
 }
 
 .vacancy-close:hover {
-  background: rgba(112, 198, 212, 0.15);
+  background: rgba(var(--primary-rgb), 0.15);
 }
 
 .vacancy-modal-header {
@@ -489,7 +489,7 @@
 .vacancy-file-label:hover {
   border-color: var(--primary);
   color: var(--dark);
-  background: rgba(112, 198, 212, 0.04);
+  background: rgba(var(--primary-rgb), 0.04);
 }
 
 .vacancy-file-label svg {

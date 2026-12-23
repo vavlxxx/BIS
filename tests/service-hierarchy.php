@@ -66,6 +66,13 @@ function checked($actual, $echo = true) { if ($actual) echo 'checked="checked"';
 function wp_unslash($value) { return $value; }
 function absint($value) { return abs((int) $value); }
 function sanitize_textarea_field($value) { return $value; }
+function wp_strip_all_tags($value) { return strip_tags($value); }
+function remove_accents($value) { return $value; }
+function sanitize_title($value) { return strtolower($value); }
+function wp_unique_post_slug($slug, $post_id, $status, $type, $parent) {
+    $GLOBALS['unique_slug_args'] = array($slug, $post_id, $status, $type, $parent);
+    return $slug;
+}
 function get_posts($args) {
     global $posts;
     $matches = array_filter($posts, function ($post) use ($args) {
@@ -121,14 +128,35 @@ function check($condition, $message) {
     }
 }
 
+$slug_data = array('post_type' => 'bis_service', 'post_status' => 'publish', 'post_title' => 'Автоматизация ОВиК', 'post_parent' => 1);
+check(bis_force_latin_slug_on_save($slug_data, array())['post_name'] === 'avtomatizatsiya-ovik', 'New service slug is transliterated');
+check(bis_force_latin_slug_on_save($slug_data, array('ID' => 2, 'post_name' => 'automation-custom'))['post_name'] === 'automation-custom', 'Manual slug is retained');
+check($GLOBALS['unique_slug_args'] === array('automation-custom', 2, 'publish', 'bis_service', 1), 'Manual slug uses WordPress uniqueness in its service hierarchy');
+$renamed_data = array_merge($slug_data, array('post_title' => 'Новое название', 'post_name' => 'automation-custom'));
+check(bis_force_latin_slug_on_save($renamed_data, array('ID' => 2))['post_name'] === 'automation-custom', 'Changing the title retains the current address');
+check(bis_force_latin_slug_on_save($slug_data, array('ID' => 2, 'post_name' => rawurlencode('Ручной адрес')))['post_name'] === 'ruchnoy-adres', 'Manual Cyrillic slug is transliterated from the supplied value');
+check(in_array('custom-fields', bis_override_post_type_args(array(), 'bis_service')['supports'], true), 'Service REST metadata is enabled');
+
 // A child update made while saving its parent must not inherit the parent's form fields.
 $_POST = array(
     'post_ID' => '1',
     'bis_service_override_nonce_field' => 'valid',
     'bis_service_show_in_catalog' => '1',
+    'bis_service_banner_subtitle' => 'Подзаголовок родителя',
 );
+update_post_meta(2, 'bis_service_banner_subtitle', 'Подзаголовок ребенка');
 bis_save_service_override(2);
 check(get_post_meta(2, 'bis_service_show_in_catalog') === '0', 'child inherited parent visibility');
+check(get_post_meta(2, 'bis_service_banner_subtitle') === 'Подзаголовок ребенка', 'Child subtitle was overwritten by parent save');
+bis_save_service_override(1);
+check(get_post_meta(1, 'bis_service_banner_subtitle') === 'Подзаголовок родителя', 'Service subtitle is saved from its metabox');
+unset($_POST['bis_service_banner_subtitle']);
+bis_save_service_override(1);
+check(get_post_meta(1, 'bis_service_banner_subtitle') === 'Подзаголовок родителя', 'Missing form field did not preserve saved subtitle');
+$_POST['bis_service_banner_subtitle'] = '';
+bis_save_service_override(1);
+check(get_post_meta(1, 'bis_service_banner_subtitle') === '', 'Clearing the subtitle removes it from the banner');
+unset($_POST['bis_service_banner_subtitle']);
 
 update_post_meta(2, 'bis_service_faq', array(array('question' => 'Child question', 'answer' => 'Child answer')));
 $_POST['bis_service_faq_nonce_field'] = 'valid';
@@ -144,6 +172,7 @@ ob_start();
 bis_render_service_metabox_override($posts[2]);
 $child_html = ob_get_clean();
 check(!preg_match('/<input[^>]*name="bis_service_show_in_catalog"[^>]*checked/', $child_html), 'child switch is on');
+check(strpos($child_html, 'data-meta-field="bis_service_banner_subtitle">Подзаголовок ребенка</textarea>') !== false, 'Saved subtitle is available in the editor');
 
 // The new-service editor starts with the switch off.
 ob_start();

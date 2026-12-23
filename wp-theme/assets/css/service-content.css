@@ -1,0 +1,85 @@
+/* Shared typography for service articles and their WordPress editor. */
+.editor-styles-wrapper {
+  --primary: #167b88;
+  --dark: #0d1118;
+  --text: #111827;
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-body: 16px;
+  --font-size-h2: clamp(28px, 4vw, 36px);
+  --font-size-h4: clamp(20px, 2.5vw, 26px);
+  --font-size-h5: clamp(18px, 2.2vw, 24px);
+  --font-weight-bold: 700;
+  font-family: var(--font-base);
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.editor-styles-wrapper .is-root-container > .wp-block {
+  max-width: 1400px;
+}
+
+.service-article__content {
+  text-align: left;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) :is(h2, h3, h4):not([class*="-font-size"]):not([style*="font-size"]) {
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) h2:not([class*="-font-size"]):not([style*="font-size"]) {
+  font-size: var(--font-size-h2);
+  margin-top: 1.6em;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) h3:not([class*="-font-size"]):not([style*="font-size"]) {
+  font-size: var(--font-size-h4);
+}
+
+:is(.service-article__content, .editor-styles-wrapper) h4:not([class*="-font-size"]):not([style*="font-size"]) {
+  font-size: var(--font-size-h5);
+}
+
+.service-article__content > :is(h2, h3, h4):not(.has-text-color) {
+  color: var(--dark);
+}
+
+/* A solid cover uses the BIS teal by default, including older black covers.
+   Image/video covers and explicitly selected other colors retain their settings. */
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover:not(.has-parallax):not([style*="background-image"]):not(:has(> .wp-block-cover__image-background, > .wp-block-cover__video-background))
+  > .wp-block-cover__background:is(.has-black-background-color, :not([class*="-background-color"]):not([style*="background-color"]):not(.has-background-gradient):not([class*="-gradient-background"]):not([style*="background-image"])) {
+  background-color: var(--primary) !important;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover:not([style*="padding"]) {
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 3vw, 40px);
+}
+
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover {
+  font-family: var(--font-base);
+  line-height: 1.8;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover:not(.has-text-color) :is(h2, h3, h4, p):not(.has-text-color) {
+  color: inherit;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover :is(h2, h3, h4, p):not([style*="margin"]) {
+  margin-block: 0;
+}
+
+:is(.service-article__content, .editor-styles-wrapper) .wp-block-cover :is(.wp-block-cover__inner-container, .wp-block-group__inner-container, .wp-block-group, .block-editor-block-list__layout) > :is(.wp-block-heading, .wp-block-paragraph, .wp-block-group) + :is(.wp-block-heading, .wp-block-paragraph, .wp-block-group):not([style*="margin"]) {
+  margin-block-start: clamp(16px, 2vw, 24px);
+}
+
+@media (max-width: 768px) {
+  :is(.service-article__content, .editor-styles-wrapper) h2:not([class*="-font-size"]):not([style*="font-size"]) {
+    margin-top: 1.2em;
+  }
+
+  :is(.service-article__content, .editor-styles-wrapper) .wp-block-cover h2:not([style*="margin"]) {
+    margin-top: 0;
+  }
+}

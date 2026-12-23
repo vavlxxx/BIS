@@ -29,7 +29,7 @@
         const colors = {
             markerBackground,
             markerForeground: custom.markerForeground || (custom.markerBackground ? contrastColor(markerBackground) :
-                (settings.markerColor === 'neutral' ? config.palette.text : settings.markerColor === 'accent' ? config.palette.dark : config.palette.light)),
+                (settings.markerColor === 'neutral' ? config.palette.text : config.palette.light)),
             rowBackground,
             rowForeground: custom.rowForeground || (custom.rowBackground ? contrastColor(rowBackground) :
                 (settings.rowColor === 'dark' ? config.palette.light : config.palette.text)),
