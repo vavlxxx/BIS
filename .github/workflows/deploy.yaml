@@ -102,10 +102,33 @@ jobs:
             echo 'PATH_TO_THEME must be an absolute theme directory path' >&2
             exit 1
           fi
-          # Upload documents and PHP dependencies before publishing templates that use them.
-          lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" -e "
-            set cmd:fail-exit yes;
-            mirror -R ./wp-theme/assets/documents/ ${PATH_TO_THEME%/}/assets/documents/;
-            mirror -R ./wp-theme/inc/ ${PATH_TO_THEME%/}/inc/;
-            mirror -R ./wp-theme/ ${PATH_TO_THEME%/};
-            bye"
+
+          theme_path=${PATH_TO_THEME%/}
+          # Publish dependencies and assets before the templates that reference them.
+          # A retry restarts interrupted files and skips files already synchronized.
+          for attempt in 1 2; do
+            if lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" -e "
+              set cmd:fail-exit yes;
+              set net:timeout 30;
+              set net:max-retries 3;
+              set net:reconnect-interval-base 3;
+              set net:reconnect-interval-max 10;
+              set ftp:rest-stor false;
+              set xfer:use-temp-file true;
+              set xfer:temp-file-name .bis-deploy-*.part;
+              set mirror:overwrite true;
+              mirror -R --parallel=3 --max-errors=1 --verbose=1 ./wp-theme/assets/ $theme_path/assets/;
+              mirror -R --parallel=3 --max-errors=1 --verbose=1 ./wp-theme/inc/ $theme_path/inc/;
+              mirror -R --parallel=3 --max-errors=1 --verbose=1 --exclude-glob=assets/ --exclude-glob=inc/ ./wp-theme/ $theme_path/;
+              bye"; then
+              exit 0
+            fi
+
+            if [[ "$attempt" == 1 ]]; then
+              echo 'FTP upload failed. Retrying with a new session.' >&2
+              sleep 10
+            fi
+          done
+
+          echo 'FTP upload failed after two attempts.' >&2
+          exit 1
