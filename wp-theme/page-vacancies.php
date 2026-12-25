@@ -258,10 +258,6 @@ $banner_image = bis_get_page_banner_image_url($page_id, 'bis-banner', 'assets/im
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                             office@biscorp.ru
                         </a>
-                        <a href="https://t.me/+79264380770" target="_blank" rel="noopener" class="vacancies-contacts__link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                            Telegram HR
-                        </a>
                     </div>
                 </div>
                 <div class="vacancies-contacts__action">

@@ -118,7 +118,6 @@ function bis_render_service_message($post_id = 0) {
     }
 
     $theme_uri = function_exists('get_template_directory_uri') ? get_template_directory_uri() : '';
-    $tg_url    = 'https://t.me/+79264380770';
     $max_url   = 'https://max.ru/u/f9LHodD0cOIYdHZd-s9_nqTN9t76kGjdQxmIoxXSFGhqRnW3d4TLAMEFfVs';
 
     echo '<aside class="bis-service-message" data-service-message="' . esc_attr($post_id) . '" hidden aria-label="Предложение по услуге">';
@@ -126,9 +125,6 @@ function bis_render_service_message($post_id = 0) {
     echo '<p>' . nl2br(esc_html($message)) . '</p>';
     echo '<div class="bis-service-message__actions">';
     echo '<button class="btn btn-primary callback-btn" type="button">Оставить заявку</button>';
-    echo '<a class="bis-service-message__social bis-service-message__social--telegram" href="' . esc_url($tg_url) . '" target="_blank" rel="noopener noreferrer" aria-label="Telegram">';
-    echo '<img src="' . esc_url($theme_uri . '/assets/img/telegram-white-32x32.png') . '" alt="Telegram" width="22" height="22" loading="lazy">';
-    echo '</a>';
     echo '<a class="bis-service-message__social bis-service-message__social--max" href="' . esc_url($max_url) . '" target="_blank" rel="noopener noreferrer" aria-label="Max">';
     echo '<img src="' . esc_url($theme_uri . '/assets/img/MAX-white-32x32.png') . '" alt="Max" width="22" height="22" loading="lazy">';
     echo '</a>';

@@ -81,7 +81,7 @@ bis_save_service_message($parent_id);
 check($GLOBALS['meta'][$parent_id]['bis_service_message'] === 'Обновленное предложение', 'Parent updated');
 check($GLOBALS['meta'][$child_id]['bis_service_message'] === 'Обновленное предложение', 'Parent save preserves identical child message');
 
-// 6. Rendering test: buttons Telegram and Max are rendered
+// 6. Rendering test: MAX is the only messenger rendered
 $GLOBALS['is_singular'] = true;
 $GLOBALS['singular_type'] = 'bis_service';
 $GLOBALS['queried_object_id'] = $parent_id;
@@ -92,9 +92,7 @@ $output = ob_get_clean();
 check(str_contains($output, 'class="bis-service-message"'), 'Modal aside rendered');
 check(str_contains($output, 'class="bis-service-message__actions"'), 'Actions wrapper rendered');
 check(str_contains($output, 'callback-btn'), 'Callback button rendered');
-check(str_contains($output, 'bis-service-message__social--telegram'), 'Telegram button rendered');
-check(str_contains($output, 'https://t.me/+79264380770'), 'Telegram link rendered');
-check(str_contains($output, 'telegram-white-32x32.png'), 'Telegram icon rendered');
+check(!str_contains($output, 'Telegram'), 'Telegram is absent');
 check(str_contains($output, 'bis-service-message__social--max'), 'Max button rendered');
 check(str_contains($output, 'https://max.ru/u/f9LHodD0cOIYdHZd-s9_nqTN9t76kGjdQxmIoxXSFGhqRnW3d4TLAMEFfVs'), 'Max link rendered');
 check(str_contains($output, 'MAX-white-32x32.png'), 'Max icon rendered');

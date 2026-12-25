@@ -1669,10 +1669,6 @@
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.floating-socials__link--telegram {
-  background: var(--primary);
-}
-
 .floating-socials__link--max {
   background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
 }
@@ -3709,7 +3705,6 @@ button.bis-callback-link:active,
 .bis-service-message__social { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; transition: transform .2s ease, opacity .2s ease; }
 .bis-service-message__social:hover { transform: translateY(-2px); opacity: .92; }
 .bis-service-message__social:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.bis-service-message__social--telegram { background: var(--primary); }
 .bis-service-message__social--max { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%); }
 .bis-service-message__social img { width: 22px; height: 22px; object-fit: contain; display: block; }
 .bis-gallery-dialog {

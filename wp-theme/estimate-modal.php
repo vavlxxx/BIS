@@ -39,7 +39,6 @@
             <div class="select-wrapper">
               <select id="estimateMessenger" name="messenger">
                 <option value="MAX">MAX</option>
-                <option value="Telegram">Telegram</option>
                 <option value="По телефону">По телефону</option>
               </select>
             </div>

@@ -214,7 +214,6 @@ if (!$banner_image) {
                                 <div class="select-wrapper">
                                     <select id="turnkeyMessenger" name="messenger">
                                         <option value="MAX">MAX</option>
-                                        <option value="Telegram">Telegram</option>
                                         <option value="По телефону">По телефону</option>
                                     </select>
                                 </div>
